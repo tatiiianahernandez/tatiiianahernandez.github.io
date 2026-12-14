@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tatiana Hernandez · AI-Native Executive Operations</title>
+<meta name="description" content="Case studies of AI systems built to run a CEO office: scheduling, calendar operations, program launches and executive workflows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5f1ea; --paper:#fcfaf7; --ink:#1c1916; --soft:#47423c; --muted:#7d756b;
+    --line:#d8cfc2; --accent:#b0532c; --accent-soft:#f1ddd0; --todo:#f6e2b4;
+    --dark:#1c1916; --dark-2:#2a2622; --on-dark:#f3eee6; --on-dark-soft:#b9b0a4;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.75 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .2s}
+  a:hover{border-color:var(--accent)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 32px}
+  h1,h2,h3{font-family:"DM Sans",system-ui,sans-serif;font-weight:300;line-height:1.1;margin:0;letter-spacing:-.035em}
+  h3{font-weight:400;letter-spacing:-.02em}
+  em{font-style:normal;color:var(--accent)}
+  .label{font:400 11px/1 "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .todo{background:var(--todo);padding:1px 6px;border-radius:2px;color:var(--soft)}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:5;background:rgba(246,243,238,.85);backdrop-filter:blur(10px)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+  nav .name{font-family:"DM Sans",system-ui,sans-serif;font-size:17px;font-weight:400;letter-spacing:-.01em}
+  nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0}
+  nav a{border:0;font-size:14px;color:var(--soft)} nav a:hover{color:var(--ink)}
+
+  /* hero */
+  header{padding:120px 0 100px}
+  header h1{font-size:clamp(44px,7vw,84px);max-width:900px;margin-top:28px}
+  header .lede{font-size:19px;color:var(--soft);max-width:600px;margin:36px 0 0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:96px;border-top:1px solid var(--line)}
+  .stat{padding:28px 24px 0 0}
+  .stat + .stat{padding-left:24px;border-left:1px solid var(--line)}
+  .stat .num{font-family:"DM Sans",system-ui,sans-serif;font-weight:200;letter-spacing:-.04em;font-size:46px;line-height:1;display:block;margin-bottom:12px}
+  .stat span{font-size:14px;color:var(--soft);display:block;max-width:190px;line-height:1.5}
+
+  /* sections */
+  section{padding:120px 0}
+  .head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:64px}
+  .head h2{font-size:clamp(36px,5vw,54px)}
+  .head p{color:var(--soft);max-width:560px;margin:20px 0 0}
+
+  /* principles */
+  .principles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px;margin-left:260px}
+  .principles li{padding:30px 0;border-top:1px solid var(--line)}
+  .principles .label{display:block;margin-bottom:14px}
+  .principles h3{font-size:28px;margin-bottom:10px}
+  .principles p{margin:0;color:var(--soft);font-size:16px}
+
+  /* system */
+  .system{background:var(--paper)}
+  .orbit{position:relative;width:min(560px,100%);aspect-ratio:1;margin:0 auto}
+  .orbit .ring{position:absolute;inset:12%;border:1px solid var(--line);border-radius:50%}
+  .orbit .ring.two{inset:30%;border-style:dashed}
+  .orbit .core{position:absolute;inset:38%;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .orbit .core b{font-family:"DM Sans",system-ui,sans-serif;font-weight:300;letter-spacing:-.02em;font-size:28px;line-height:1}
+  .orbit .core small{font:400 9px/1.4 "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-top:8px}
+  .node{position:absolute;transform:translate(-50%,-50%);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:14px;white-space:nowrap;color:var(--soft)}
+
+  /* cases */
+  .case{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:56px 0;border-top:1px solid var(--line)}
+  .case .idx{font-family:"DM Sans",system-ui,sans-serif;font-weight:200;letter-spacing:-.04em;font-size:64px;line-height:1;color:var(--accent);opacity:.75}
+  .case .idx + .label{display:block;margin-top:18px;line-height:1.6}
+  .case h3{font-size:clamp(32px,4vw,42px);margin-bottom:28px}
+  .facets{display:grid;grid-template-columns:repeat(2,1fr);gap:32px 48px}
+  .facets .label{display:block;margin-bottom:10px}
+  .facets p,.facets ul{margin:0;font-size:16px;color:var(--soft)}
+  .facets ul{padding:0;list-style:none}
+  .facets li{padding-left:18px;position:relative;margin-bottom:6px}
+  .facets li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:1px;background:var(--accent)}
+  .video{margin-top:40px;aspect-ratio:16/9;border:1px solid var(--line);border-radius:4px;display:flex;align-items:center;justify-content:center;background:var(--paper);font-size:14px}
+
+  /* skill */
+  .skill{background:var(--paper)}
+  pre{margin:0 0 0 260px;padding:40px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font:300 13.5px/1.9 "DM Mono",monospace;color:var(--soft);overflow:auto;white-space:pre-wrap}
+  pre .c{color:var(--accent)}
+  pre .h{color:var(--ink)}
+
+  /* quote */
+  .quote{text-align:center;padding:140px 0}
+  blockquote{margin:0 auto;max-width:780px;font-family:"DM Sans",system-ui,sans-serif;font-weight:300;font-style:italic;letter-spacing:-.02em;font-size:clamp(26px,3.6vw,36px);line-height:1.35}
+  blockquote cite{display:block;margin-top:28px;font:400 11px/1 "DM Mono",monospace;font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+  /* footer */
+  footer{padding:120px 0 100px;border-top:1px solid var(--line)}
+  footer h2{font-size:clamp(44px,7vw,80px)}
+  footer p{color:var(--soft);max-width:520px;margin:28px 0 40px}
+  .links{display:flex;gap:40px;flex-wrap:wrap;font-size:16px}
+  .fine{margin-top:100px;font:400 11px/1 "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+  .chips li{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;font-size:15px;color:var(--soft)}
+  .chips li span{color:var(--accent);margin-right:8px;font:400 12px "DM Mono",monospace}
+
+  .stats{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:6px;padding:36px 8px 36px 32px;box-shadow:0 18px 40px -24px rgba(28,25,22,.28)}
+  .stat{padding-top:0}
+  @media (max-width:820px){.stats{padding:28px 22px}}
+
+  /* contrast layer */
+  .head .label{color:var(--accent)}
+  .stat .num{color:var(--accent)}
+  .case .idx{opacity:1}
+  .case h3{color:var(--ink)}
+  .facets .label{color:var(--ink);opacity:.55}
+
+  .system{background:var(--dark);color:var(--on-dark)}
+  .system .head p{color:var(--on-dark-soft)}
+  .system .head .label{color:#e08a62}
+  .system em{color:#e08a62}
+  .orbit .ring{border-color:rgba(243,238,230,.18)}
+  .orbit .core{background:var(--accent);color:#fff;box-shadow:0 0 0 14px rgba(176,83,44,.18)}
+  .orbit .core small{opacity:.8}
+  .node{background:var(--dark-2);border-color:rgba(243,238,230,.16);color:var(--on-dark)}
+
+  pre{background:var(--dark);border-color:var(--dark);color:var(--on-dark-soft)}
+  pre .c{color:#e08a62}
+  pre .h{color:var(--on-dark)}
+
+  .quote{background:var(--accent-soft)}
+  blockquote{color:var(--ink)}
+
+  footer{background:var(--dark);color:var(--on-dark);border-top:0}
+  footer p{color:var(--on-dark-soft)}
+  footer .label{color:#e08a62}
+  footer em{color:#e08a62}
+  footer a{border-color:rgba(243,238,230,.3)}
+  footer .todo{color:var(--ink)}
+  .fine{color:var(--on-dark-soft)}
+
+  @media (max-width:820px){
+    .wrap{padding:0 22px}
+    nav ul{display:none}
+    header{padding:72px 0 64px}
+    .stats{grid-template-columns:repeat(2,1fr);gap:32px 0}
+    .stat:nth-child(3){padding-left:0;border-left:0}
+    section{padding:80px 0}
+    .head,.case{grid-template-columns:1fr;gap:16px}
+    .principles,pre{margin-left:0}
+    .principles,.facets{grid-template-columns:1fr}
+    .case .idx{font-size:48px}
+    .node{font-size:12px;padding:5px 11px}
+    pre{padding:24px}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="name">Tatiana Hernandez</div>
+  <ul>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#system">System</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="label">AI-native executive operations</div>
+  <h1>I build the AI systems that run a CEO's office, with the <em>judgment</em> an executive can trust.</h1>
+  <p class="lede">Operations Manager &amp; EA in the Office of the CEO at a global health R&amp;D organization. I design and build Claude skills, connected workflows and scheduled automations that take repeatable work off the executive office, while a human signs off on every decision that matters.</p>
+
+  <div class="stats">
+    <div class="stat"><span class="num">12</span><span>executive-office workstreams optimized with AI</span></div>
+    <div class="stat"><span class="num">7</span><span>custom AI skills built and in daily use</span></div>
+    <div class="stat"><span class="num">6+</span><span>tools connected, from calendar to Asana, Zoom and Slack</span></div>
+    <div class="stat"><span class="num">13–17</span><span>hours a week scoped to return to the CEO office</span></div>
+  </div>
+</div></header>
+
+<section id="approach"><div class="wrap">
+  <div class="head">
+    <div class="label">01 — Approach</div>
+    <div>
+      <h2>How I work <em>with</em> AI</h2>
+      <p>Speed is easy. The hard part is building something an executive's office can rely on. These rules are built into everything that follows.</p>
+    </div>
+  </div>
+  <ul class="principles">
+    <li><span class="label">i.</span><h3>A human approves anything that writes</h3><p>My tools read, draft and recommend freely. Nothing changes on a calendar, sends to a guest or creates a meeting until I say yes.</p></li>
+    <li><span class="label">ii.</span><h3>Copy exactly, never summarize</h3><p>When information moves between systems, it moves verbatim. No paraphrased titles, no added notes, nothing invented.</p></li>
+    <li><span class="label">iii.</span><h3>Write the judgment down</h3><p>The unwritten rules of an executive's calendar (what really blocks time, what can move, which buffers apply) are written into each skill so they're applied the same way every time.</p></li>
+    <li><span class="label">iv.</span><h3>Automations come to me</h3><p>A report I have to remember to check isn't automation. Scheduled tasks send me a notice when something needs attention.</p></li>
+  </ul>
+</div></section>
+
+<section id="system" class="system"><div class="wrap">
+  <div class="head">
+    <div class="label">02 — System</div>
+    <div>
+      <h2>One connected <em>operating system</em></h2>
+      <p>Claude sits at the centre, connected to the tools the office already uses. Skills hold the know-how, connectors provide access, and scheduled tasks keep it running.</p>
+    </div>
+  </div>
+  <div class="orbit">
+    <div class="ring"></div><div class="ring two"></div>
+    <div class="core"><b>Claude</b><small>skills · connectors<br>schedules</small></div>
+    <div class="node" style="left:50%;top:12%">Google Calendar</div>
+    <div class="node" style="left:86%;top:38%">Asana</div>
+    <div class="node" style="left:72%;top:81%">Drive &amp; Sheets</div>
+    <div class="node" style="left:28%;top:81%">Slack</div>
+    <div class="node" style="left:14%;top:38%">Zoom</div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="head">
+    <div class="label">03 — Work</div>
+    <div>
+      <h2>Selected <em>case studies</em></h2>
+      <p>Real systems in daily use, described here without names or confidential details.</p>
+    </div>
+  </div>
+
+  <article class="case">
+    <div><div class="idx">01</div><span class="label">Biggest time sink,<br>now systematized</span></div>
+    <div>
+      <h3>Executive scheduling system</h3>
+      <div class="facets">
+        <div><span class="label">Problem</span><p>Scheduling across time zones for a constantly travelling CEO was my biggest pain point: checking availability, drafting emails and setting up video links by hand.</p></div>
+        <div><span class="label">What I built</span><ul><li>An availability skill that reads the calendar across time zones and offers time in priority tiers</li><li>An email skill that drafts in my exact voice and format</li><li>A Zoom skill that creates the meeting with the CEO as host and adds it to the event</li></ul></div>
+        <div><span class="label">Judgment written in</span><ul><li>Events the CEO has declined don't block time</li><li>A local transfer blocks only its own slot; a multi-day conference doesn't block the day</li><li>High-priority requests unlock time over internal meetings that can move</li></ul></div>
+        <div><span class="label">Result</span><p><span class="todo">[Time per request before vs. after, or requests handled per week]</span></p></div>
+      </div>
+      <div class="video"><span class="todo">[Embed 60–90 sec demo video]</span></div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div><div class="idx">02</div><span class="label">Scheduled ·<br>notifies me</span></div>
+    <div>
+      <h3>Calendar reconciliation</h3>
+      <div class="facets">
+        <div><span class="label">Problem</span><p>The CEO works from two calendars. Events landing on one but missing from the other caused double-bookings and surprises.</p></div>
+        <div><span class="label">What I built</span><p>A recurring task that compares both calendars, finds the gaps and alerts me with a list. On approval, it copies each event exactly, as if the CEO had copied it herself.</p></div>
+        <div><span class="label">Judgment written in</span><ul><li>Never writes without my explicit yes</li><li>Title, time, time zone, location and description copied word for word</li><li>No guests added, no notes added</li></ul></div>
+        <div><span class="label">Result</span><p><span class="todo">[Gaps caught, conflicts prevented, or manual checks removed]</span></p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div><div class="idx">03</div><span class="label">Launch<br>planning</span></div>
+    <div>
+      <h3>Program launch operations</h3>
+      <div class="facets">
+        <div><span class="label">Problem</span><p>Each research program launch runs on a months-long timeline of milestones, and every one needs the right executive time held at the right moment.</p></div>
+        <div><span class="label">What I built</span><p>A skill that reads a program's live Asana timeline and recommends where executive calendar holds should go for each milestone (reviews, selection decisions, contracts, kickoff), following weekday and weekend rules.</p></div>
+        <div><span class="label">Judgment written in</span><ul><li>Recommends only; never touches the calendar or Asana</li><li>Always works from the live project board, never a stale screenshot</li></ul></div>
+        <div><span class="label">Result</span><p><span class="todo">[Launches supported, prep time saved]</span></p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div><div class="idx">04</div><span class="label">Strategy,<br>not just tools</span></div>
+    <div>
+      <h3>“CEO OffAIce,” an automation roadmap</h3>
+      <div class="facets">
+        <div><span class="label">Problem</span><p>One-off tools help, but the executive office needed a plan for where AI should take on work, ranked by impact.</p></div>
+        <div><span class="label">What I built</span><p>A scoped roadmap of workstreams, each with a before-and-after hours target, presented to the CEO and COO alongside live demos of the skills already in use.</p></div>
+        <div><span class="label">Scoped targets</span><ul><li>Executive read-aheads: 6–8 hrs/wk → ~2.5</li><li>Executive actions tracking: 8–10 hrs/wk → ~2.5</li><li>Executive to-do list: 5 hrs/wk → ~2</li></ul></div>
+        <div><span class="label">Also scoped</span><p>Travel logistics, metrics, board materials, annual report and partnership one-pagers, including workstreams for colleagues.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div><div class="idx">05</div><span class="label">Same pattern,<br>smaller wins</span></div>
+    <div>
+      <h3>Everyday automations</h3>
+      <div class="facets">
+        <div><span class="label">Expense reimbursements</span><p>A skill that reviews the CEO's calendar for a date range, flags every event likely to have produced a reimbursable expense, and logs them in the tracking sheet in my exact format.</p></div>
+        <div><span class="label">Weekly staff update</span><p>A scheduled task that creates each week's staff-meeting tab in the shared doc, in the house template, before anyone has to ask.</p></div>
+        <div><span class="label">Connected ops dashboard</span><p>A live to-do list synced both ways with Asana, so my priorities appear in the same place everyone else looks.</p></div>
+        <div><span class="label">Video meeting guardrails</span><p>Standard meeting settings applied every time, and existing meetings are never edited or deleted by automation.</p></div>
+      </div>
+    </div>
+  </article>
+  <article class="case">
+    <div><div class="idx">06</div><span class="label">The full<br>picture</span></div>
+    <div>
+      <h3>12 workstreams, optimized with AI</h3>
+      <ul class="chips">
+        <li><span>01</span>Meeting scheduling</li>
+        <li><span>02</span>Calendar sync across two calendars</li>
+        <li><span>03</span>Program launch calendar planning</li>
+        <li><span>04</span>Expense reimbursement tracking</li>
+        <li><span>05</span>Weekly staff update</li>
+        <li><span>06</span>Personal task management</li>
+        <li><span>07</span>CEO time-metrics reporting</li>
+        <li><span>08</span>Research briefs for the CEO</li>
+        <li><span>09</span>Executive presentations</li>
+        <li><span>10</span>Executive action tracking</li>
+        <li><span>11</span>Read-aheads and talking points</li>
+        <li><span>12</span>Time-management trade-off discussions with the CEO</li>
+      </ul>
+    </div>
+  </article>
+</div></section>
+
+<section class="skill"><div class="wrap">
+  <div class="head">
+    <div class="label">04 — Under the hood</div>
+    <div>
+      <h2>What a skill <em>looks like</em></h2>
+      <p>A skill is a written playbook Claude follows. Here's a shortened, made-up example of how I write one.</p>
+    </div>
+  </div>
+<pre><span class="c"># provide-exec-availability / SKILL.md — excerpt</span>
+
+<span class="h">Purpose</span>
+Find open time on the executive's calendar for a requested meeting.
+
+<span class="h">Rules</span>
+— Read the working calendar only. Never write to any calendar.
+— A declined (greyed-out) event does not block time.
+— The buffer after a workout applies only if she is attending it.
+— Multi-day conference blocks do not block the day; a local
+  transfer blocks only its own slot.
+— Offer Tier 1 time first for short date ranges.
+— If the request is high priority, also offer time over internal
+  syncs that can move, and label them as such.
+
+<span class="h">Output</span>
+— Times in the executive's current time zone unless told otherwise.
+— Day of the week before every date.</pre>
+</div></section>
+
+<section class="quote"><div class="wrap">
+  <blockquote><span class="todo">“[Optional: one or two sentences from your CEO or COO about the impact of this work.]”</span>
+    <cite><span class="todo">[Name, title]</span></cite></blockquote>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <div class="label">05 — Contact</div>
+  <h2 style="margin-top:24px">Let's <em>talk</em>.</h2>
+  <p>Open to Executive Business Partner and chief-of-staff-track roles where AI is part of how the office runs.</p>
+  <div class="links">
+    <a href="mailto:you@example.com"><span class="todo">[your personal email]</span></a>
+    <a href="https://www.linkedin.com/in/your-profile"><span class="todo">[LinkedIn]</span></a>
+  </div>
+  <div class="fine">© 2026 Tatiana Hernandez</div>
+</div></footer>
+
+</body>
+</html>
