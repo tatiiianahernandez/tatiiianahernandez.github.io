@@ -4,7 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tatiana Hernandez · AI-Native Executive Operations</title>
-<meta name="description" content="Case studies of AI systems built to run a CEO office: scheduling, calendar operations, program launches and executive workflows.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2732%27 fill=%27%23e3563b%27/%3E%3Ctext x=%2732%27 y=%2741%27 font-family=%27Arial,sans-serif%27 font-size=%2726%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3ETH%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Tatiana Hernandez builds Claude skills, artifacts and workflows that help run a CEO's office, with human judgment on every decision that matters.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tatiiianahernandez.github.io/">
+<meta property="og:title" content="Tatiana Hernandez · AI-Native Executive Operations">
+<meta property="og:description" content="Claude skills, artifacts and workflows that help run a CEO's office, with human judgment on every decision that matters.">
+<meta property="og:image" content="https://tatiiianahernandez.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tatiana Hernandez · AI-Native Executive Operations">
+<meta name="twitter:description" content="Claude skills, artifacts and workflows that help run a CEO's office, with human judgment on every decision that matters.">
+<meta name="twitter:image" content="https://tatiiianahernandez.github.io/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/300.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
@@ -12,10 +24,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5/600.css">
 <style>
   :root{
-    --bg:#fbf5e6; --paper:#fffaf0; --ink:#1e1e1e; --soft:#3f3d39; --muted:#7a7468;
-    --line:#e5dbc5; --accent:#e3563b; --accent-soft:#fbe0d6; --todo:#f6e2b4; --blue:#1a35d6;
+    --bg:#f5f3ee; --paper:#fbfaf7; --ink:#1e1e1e; --soft:#3f3d39; --muted:#7a7468;
+    --line:#e2ded5; --accent:#e3563b; --accent-soft:#fbe0d6; --todo:#f6e2b4; --blue:#1a35d6;
     --dark:#1e1e1e; --dark-2:#2c2b29; --on-dark:#ffffff; --on-dark-soft:rgba(255,255,255,.8);
   }
   *{box-sizing:border-box}
@@ -31,7 +44,7 @@
   .todo{background:var(--todo);padding:1px 6px;border-radius:2px;color:var(--soft)}
 
   /* nav */
-  nav{position:sticky;top:0;z-index:5;background:rgba(251,245,230,.88);backdrop-filter:blur(10px)}
+  nav{position:sticky;top:0;z-index:5;background:rgba(245,243,238,.88);backdrop-filter:blur(10px)}
   nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
   nav .name{font-family:"Inter",system-ui,sans-serif;font-size:17px;font-weight:400;letter-spacing:-.01em}
   nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0}
@@ -287,7 +300,7 @@
   .ts-num .count{font-weight:600;color:var(--accent)}
   .ts-bar{display:flex;height:22px;gap:2px}
   .ts-bar i{display:block;height:100%;width:var(--w);background:#d9cfb9;border-radius:3px}
-  .ts-bar i.hl{background:#c9bca2}
+  .ts-bar i.hl{background:#c8c2b6}
   .ts-bar.after i{background:var(--ink);transition:width 1.6s cubic-bezier(.6,0,.2,1)}
   .ts-bar.after i.hl{background:var(--accent)}
   .ts.go .ts-bar.after i{width:var(--a)}
@@ -447,7 +460,7 @@
   .openall{margin-left:0;border:1px solid var(--blue);background:transparent;color:var(--blue);border-radius:999px;padding:4px 12px;font:600 12px "Inter",sans-serif;cursor:pointer}
   .openall:hover{background:var(--blue);color:#fff}
   .see{display:inline-block;margin-top:10px;font:600 13px "Inter",sans-serif;color:var(--blue);border-bottom:1px solid currentColor}
-  .see::after{content:" →"}
+  .see::after{content:""}
   /* static principle cards (always open) */
   .principles.fx.static li{cursor:default;transform:none;background:var(--paper);border-color:#e1d2b6;box-shadow:0 14px 30px -22px rgba(28,25,22,.35)}
   .principles.fx.static li:hover{transform:none}
@@ -646,8 +659,8 @@
   .ts1-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;font:600 13px "Inter",sans-serif;color:var(--muted)}
   .ts1-top .ts-num{font-size:20px}
   .ts1-top small{font:500 12px "Inter",sans-serif;color:var(--muted);margin-left:6px}
-  .ts1-track{height:26px;border-radius:4px;border:1px dashed #c9bca2;overflow:hidden}
-  .ts1-track i{display:block;height:100%;width:100%;background:#c9bca2;border-radius:3px;transition:width 1.8s cubic-bezier(.6,0,.2,1) .2s,background-color 1.8s ease .2s}
+  .ts1-track{height:26px;border-radius:4px;border:1px dashed #c8c2b6;overflow:hidden}
+  .ts1-track i{display:block;height:100%;width:100%;background:#c8c2b6;border-radius:3px;transition:width 1.8s cubic-bezier(.6,0,.2,1) .2s,background-color 1.8s ease .2s}
   .ts1.go .ts1-track i{width:var(--a);background:var(--accent)}
   .imp-row .ts-steps{font-size:14px;padding-left:0}
   @media (prefers-reduced-motion:reduce){.ts1-track i{transition:none}}
@@ -664,10 +677,10 @@
   .ts1-track i{transition:none !important}
   .ts1.go .ts1-track i{width:var(--a);background:var(--accent);animation:tsLoop 7s linear infinite}
   @keyframes tsLoop{
-    0%,10%{width:100%;background:#c9bca2;animation-timing-function:cubic-bezier(.5,0,.3,1)}
+    0%,10%{width:100%;background:#c8c2b6;animation-timing-function:cubic-bezier(.5,0,.3,1)}
     50%{width:var(--a);background:var(--accent)}
     88%{width:var(--a);background:var(--accent);animation-timing-function:ease-in-out}
-    100%{width:100%;background:#c9bca2}
+    100%{width:100%;background:#c8c2b6}
   }
   @media (prefers-reduced-motion:reduce){.ts1.go .ts1-track i{animation:none}}
   footer a.cv{background:var(--blue);color:#fff}
@@ -687,12 +700,411 @@
     .sk-play{position:static;display:block;margin-bottom:14px}
   }
   .imp-lead{font:400 clamp(22px,2.4vw,28px)/1.4 "Inter",sans-serif;color:var(--ink);max-width:820px;margin:0 0 40px;letter-spacing:-.01em}
+
+  /* less templated type: sentence case, no tracked caps */
+  .label{font:500 15px/1.3 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+  .label.sec{display:flex;align-items:baseline;gap:10px}
+  .label.sec .num{font-variant-numeric:tabular-nums;opacity:.55}
+  .principles .label{font-size:15px}
+  .stats-cap{font:500 15px "Inter",sans-serif;letter-spacing:0;text-transform:none}
+  .next{font:500 16px/1 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+  .fine{font:400 13px/1.4 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+  .contacts dt{font:500 15px "Inter",sans-serif;letter-spacing:0;text-transform:none}
+  .ex-facets dt{font:600 14px/1.9 "Inter",sans-serif;letter-spacing:0;text-transform:none}
+  .art-lbl{font:500 15px "Inter",sans-serif;letter-spacing:0;text-transform:none}
+  .sk h3{font:500 14px "Inter",sans-serif;letter-spacing:0;text-transform:none}
+  .sk h4{font:600 13px "Inter",sans-serif;letter-spacing:0;text-transform:none}
+  .orbit .core small{letter-spacing:0;text-transform:none;font-size:11px}
+  nav .name .tagline{display:block;font:400 13px/1.3 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted);margin-top:3px}
+  header.tab{padding-top:28px}
+  @media (max-width:820px){header.tab{padding-top:20px}}
+
+  /* ===== one continuous page ===== */
+  html{scroll-behavior:smooth}
+  .tab{display:block!important;animation:none!important}
+  section.tab,footer.tab{min-height:0}
+  [id]{scroll-margin-top:80px}
+  section.tab{padding:110px 0}
+  section.tab+section.tab:not(.system){border-top:1px solid var(--line)}
+  .toc{position:fixed;left:28px;top:50%;transform:translateY(-50%);z-index:6;display:none}
+  .toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+  .toc a{display:block;padding:7px 0 7px 14px;margin-left:-1px;border-left:2px solid transparent;font-size:13px;color:var(--muted);text-decoration:none;border-bottom:0}
+  .toc a:hover{color:var(--ink)}
+  .toc a.active{color:var(--ink);border-left-color:var(--accent);font-weight:500}
+  @media (min-width:1380px){.toc{display:block} nav ul.tabs{display:none}}
+  nav ul.tabs a.active{color:var(--ink);border-bottom-color:var(--accent)}
+  /* overview: headline left, tiles right */
+  header.tab{position:relative;overflow:hidden;padding:56px 0 96px}
+  .ov-grid{display:grid;grid-template-columns:1fr 440px;gap:56px;align-items:center;position:relative;z-index:1}
+  .ov-text h1{font-size:clamp(36px,4.4vw,54px);line-height:1.06}
+  .ov-text .lede{margin-top:24px;max-width:560px}
+  .ov-tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .tile{background:rgba(255,255,255,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:24px 22px;min-height:190px;display:flex;flex-direction:column;box-shadow:0 18px 40px -28px rgba(28,25,22,.35)}
+  .tile .num{font:600 56px/1 Inter,system-ui,sans-serif;letter-spacing:-.04em;color:var(--ink)}
+  .tile small{display:block;margin-top:12px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+  .tile.b .num{color:var(--blue)}
+  .tile.c{background:var(--accent);border-color:var(--accent)}.tile.c .num,.tile.c small{color:#fff}
+  .ov-note{font-family:Caveat,cursive;font-weight:600;font-size:27px;color:var(--blue);margin:16px 0 0 6px;transform:rotate(-2deg)}
+  .ov-glow{position:absolute;border-radius:50%;filter:blur(80px);z-index:0;pointer-events:none}
+  .ov-glow.g1{width:520px;height:520px;background:#ffcfbd;right:6%;top:40px;opacity:.85}
+  .ov-glow.g2{width:380px;height:380px;background:#cdd5ff;right:28%;top:300px;opacity:.85}
+  @media (max-width:980px){.ov-grid{grid-template-columns:1fr;gap:40px}.ov-glow.g1{right:-120px}.ov-glow.g2{right:30%}}
+  @media (max-width:520px){.tile{min-height:150px;padding:18px}.tile .num{font-size:44px}}
+  .toc{background:rgba(245,243,238,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:12px 16px 12px 6px;box-shadow:0 12px 30px -20px rgba(28,25,22,.4)}
+  .toc ol{border-left:0}.toc a{border-left-width:2px}
+  .nav-cta{display:none;background:var(--blue);color:#fff!important;border-radius:999px;padding:9px 18px;font:500 14px Inter,system-ui,sans-serif;text-decoration:none;border:0}
+  .nav-cta:hover{background:#142aa8}
+  @media (min-width:1380px){.nav-cta{display:inline-block}}
+
+  /* ===== sections as panels ===== */
+  header.tab{padding:40px 0 64px}
+  section.tab,footer.tab{position:relative;overflow:hidden;margin:0 16px 16px;border-radius:32px;padding:88px 0;border:1px solid var(--line)}
+  section.tab+section.tab:not(.system){border-top:1px solid var(--line)}
+  section.tab:not(.system){background:var(--paper)}
+  section.system,footer.tab{border-color:var(--dark)}
+  section.tab>.wrap,footer.tab>.wrap{position:relative;z-index:1}
+  /* soft glow in light panels */
+  section.tab:not(.system)::before,section.tab:not(.system)::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.55}
+  section.tab:not(.system)::before{width:460px;height:360px;background:#ffcfbd;top:-140px;right:-80px}
+  section.tab:not(.system)::after{width:420px;height:320px;background:#cdd5ff;top:-120px;right:280px;opacity:.45}
+  #work::before{right:auto;left:-120px}#work::after{right:auto;left:260px}
+  #impact::before{top:auto;bottom:-160px}#impact::after{top:auto;bottom:-140px}
+  @media (max-width:820px){section.tab,footer.tab{margin:0 8px 8px;border-radius:22px;padding:60px 0}}
+  #work::before,#work::after{display:none}
+
+  /* architecture carousel */
+  .carousel{margin-top:72px;border-top:1px solid #ffb8a3;padding-top:28px}
+  .car-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px}
+  .car-step{display:block;font:500 14px Inter,system-ui,sans-serif;color:#ffb8a3;margin-bottom:6px}
+  .car-name{font:600 clamp(22px,2.4vw,30px)/1.2 Inter,system-ui,sans-serif;color:#fff;letter-spacing:-.02em}
+  .car-btns{display:flex;align-items:center;gap:10px;flex-shrink:0}
+  .car-hint{font-family:Caveat,cursive;font-weight:600;font-size:24px;color:#ffb8a3;margin-right:6px;transition:opacity .3s}
+  .carousel:not([data-i="0"]) .car-hint{opacity:0}
+  .car-btns button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:20px;cursor:pointer;transition:.2s}
+  .car-btns .car-next{background:var(--accent);border-color:var(--accent)}
+  .car-btns button:hover{transform:translateY(-1px);border-color:#fff}
+  .car-btns button:disabled{opacity:.3;cursor:default;transform:none}
+  .car-track{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;transition:height .4s ease}
+  .car-track::-webkit-scrollbar{display:none}
+  .car-slide{flex:0 0 100%;scroll-snap-align:start;min-width:0;padding:2px}
+  .car-slide .orbit{margin-top:8px}
+  .car-slide .example{margin-top:0}
+  .car-slide .example .ex-text>h3{display:none}
+  .car-cap{color:rgba(255,255,255,.7);margin:0 0 28px;max-width:720px}
+  .car-dots{display:flex;gap:8px;justify-content:center;margin-top:28px}
+  .car-dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer;transition:.25s}
+  .car-dots button.on{width:28px;background:#ffb8a3}
+  @media (max-width:820px){.car-head{flex-direction:column;align-items:flex-start}.car-hint{display:none}}
+
+  /* impact bento */
+  .imp-bento{display:grid;grid-template-columns:1fr 1fr 300px;gap:16px;margin-top:8px}
+  .ib{background:rgba(255,255,255,.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:24px;padding:30px 28px}
+  .ib h3{font-size:22px;margin:0 0 14px;color:var(--ink)}
+  .ib ul{margin:0;padding-left:18px;color:var(--soft);font-size:15.5px}.ib li{margin-bottom:8px}
+  .ib-hl{background:var(--accent);border-color:var(--accent);color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+  .ib-big{font:600 64px/1 Inter,system-ui,sans-serif;letter-spacing:-.04em}
+  .ib-hl small{font-size:15px;line-height:1.45;margin-top:12px;color:#fff}
+  .ib-time{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .ib-bars .ts{margin:0 0 14px;max-width:none}
+  .ib-bars .ts:last-child{margin-bottom:0}
+  @media (max-width:900px){.imp-bento{grid-template-columns:1fr}.ib-time{grid-template-columns:1fr;gap:24px}}
+  /* approach principles as bento */
+  #approach ul.principles.fx.static{display:grid;grid-template-columns:repeat(4,1fr);grid-template-areas:"a a b c" "d e f f";gap:16px;margin-left:0;align-items:stretch}
+  #approach ul.principles.fx.static li{border-radius:24px;padding:28px 26px;background:rgba(255,255,255,.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:none;display:flex;flex-direction:column;transition:border-color .25s,transform .25s,box-shadow .25s}
+  #approach ul.principles.fx.static li::before{display:none}
+  #approach ul.principles.fx.static li:nth-child(1){grid-area:a}
+  #approach ul.principles.fx.static li:nth-child(2){grid-area:b}
+  #approach ul.principles.fx.static li:nth-child(3){grid-area:c}
+  #approach ul.principles.fx.static li:nth-child(4){grid-area:d}
+  #approach ul.principles.fx.static li:nth-child(5){grid-area:e}
+  #approach ul.principles.fx.static li:nth-child(6){grid-area:f}
+  #approach ul.principles.fx.static .label{font:600 34px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:var(--accent);margin-bottom:18px}
+  #approach ul.principles.fx.static h3{font-size:21px;line-height:1.25}
+  #approach ul.principles.fx.static li:nth-child(1){background:var(--accent);border-color:var(--accent)}
+  #approach ul.principles.fx.static li:nth-child(1) .label,#approach ul.principles.fx.static li:nth-child(1) h3,#approach ul.principles.fx.static li:nth-child(1) p{color:#fff}
+  #approach ul.principles.fx.static li:nth-child(1) h3{font-size:30px}
+  #approach ul.principles.fx.static li:nth-child(6){background:var(--dark);border-color:var(--dark)}
+  #approach ul.principles.fx.static li:nth-child(6) h3,#approach ul.principles.fx.static li:nth-child(6) p{color:#fff}
+  #approach ul.principles.fx.static li:nth-child(6) .label{color:#ffb8a3}
+  #approach ul.principles.fx.static li:nth-child(6) h3{font-size:26px}
+  #approach ul.principles.fx.static li:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 18px 36px -24px rgba(26,53,214,.45)}
+  #approach ul.principles.fx.static li:nth-child(1):hover,#approach ul.principles.fx.static li:nth-child(6):hover{border-color:var(--blue)}
+  #approach ul.principles.fx.static li:not(:nth-child(1)):not(:nth-child(6)):hover h3{color:var(--blue)}
+  #approach ul.principles.fx.static .to-method{margin-top:auto;align-self:flex-start}
+  #approach ul.principles.fx.static .pbody{flex:1;display:flex;flex-direction:column}
+  #approach ul.principles.fx.static .pbody>div{display:flex;flex-direction:column;height:100%}
+  #approach ul.principles.fx.static .pbody p{margin-bottom:18px}
+  @media (max-width:980px){#approach ul.principles.fx.static{grid-template-columns:1fr 1fr;grid-template-areas:"a a" "b c" "d e" "f f"}}
+  @media (max-width:600px){#approach ul.principles.fx.static{grid-template-columns:1fr;grid-template-areas:"a" "b" "c" "d" "e" "f"}}
+
+  /* contact: compact */
+  footer.tab{padding:64px 0 40px}
+  .ct-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:24px 48px;align-items:center}
+  .ct-left h2{margin:14px 0 0}
+  .ct-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .ct-tile{display:flex;flex-direction:column;gap:6px;background:#2c2b29;border:1px solid #3a3936;border-radius:20px;padding:18px 20px;text-decoration:none;color:#fff;transition:border-color .2s,transform .2s}
+  .ct-tile:first-child{grid-column:1/-1}
+  a.ct-tile:hover{border-color:#ffb8a3;transform:translateY(-2px)}
+  .ct-tile span{font:500 13px Inter,system-ui,sans-serif;color:#ffb8a3}
+  .ct-tile b{font:500 17px Inter,system-ui,sans-serif;color:#fff;word-break:break-word}
+  .ct-grid .fine{grid-column:1/-1;margin-top:28px;color:rgba(255,255,255,.45)}
+  @media (max-width:820px){.ct-grid{grid-template-columns:1fr}.ct-tiles{grid-template-columns:1fr}}
+  .car-slide{clip-path:inset(0)}
+
+  .arch{margin-top:72px}
+  .arch-title{font:600 clamp(22px,2.4vw,30px)/1.2 Inter,system-ui,sans-serif;color:#fff;letter-spacing:-.02em;margin:0 0 8px}
+  .car-intro{color:rgba(255,255,255,.7);margin:0 0 28px;max-width:760px}.car-intro b{color:#fff;font-weight:600}
+  /* principles: equal tiles */
+  #approach ul.principles.fx.static{grid-template-columns:repeat(3,1fr);grid-template-areas:none}
+  #approach ul.principles.fx.static li{grid-area:auto!important;background:rgba(255,255,255,.65)!important;border-color:var(--line)!important}
+  #approach ul.principles.fx.static li .label{color:var(--accent)!important}
+  #approach ul.principles.fx.static li h3{color:var(--ink)!important;font-size:21px!important}
+  #approach ul.principles.fx.static li p{color:var(--soft)!important}
+  #approach ul.principles.fx.static li:hover{border-color:var(--blue)!important}
+  #approach ul.principles.fx.static li:hover h3{color:var(--blue)!important}
+  @media (max-width:980px){#approach ul.principles.fx.static{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){#approach ul.principles.fx.static{grid-template-columns:1fr}}
+  /* glows throughout */
+  #work::before,#work::after{display:block}
+  section.tab:not(.system)::before{opacity:.7}section.tab:not(.system)::after{opacity:.55}
+  section.system::before,footer.tab::before{content:"";position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0;width:560px;height:420px;background:#e3563b;opacity:.16;top:-160px;right:-120px}
+  section.system::after,footer.tab::after{content:"";position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0;width:520px;height:420px;background:#1a35d6;opacity:.2;bottom:-180px;left:-120px}
+  footer.tab::before{top:-200px;right:10%}
+
+  /* glow that flows across sections */
+  html,body{overflow-x:clip}
+  body{position:relative}
+  .page-glow{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
+  .page-glow i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.75}
+  header.tab{overflow:visible;z-index:1}
+  section.tab,footer.tab{z-index:1}
+  section.tab:not(.system){background:rgba(251,250,247,.55)}
+  section.tab:not(.system)::before,section.tab:not(.system)::after{display:none!important}
+  .ov-glow{opacity:.6}
+
+  /* method points as tiles */
+  .system ul.method-points{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;padding:0}
+  .system ul.method-points li{background:#2c2b29;border:1px solid #3a3936;border-radius:22px;padding:24px 24px 26px;border-top:1px solid #3a3936!important;margin:0}
+  .system ul.method-points li h3{margin-top:0}
+  @media (max-width:820px){.system ul.method-points{grid-template-columns:1fr}}
+  .arch-title{font-family:Caveat,cursive!important;font-weight:600!important;font-size:clamp(30px,3.2vw,40px)!important;color:#ffb8a3!important;letter-spacing:0!important;transform:rotate(-1.5deg);transform-origin:left;display:inline-block}
+  .ov-tiles .tile:first-child{grid-column:1/-1;min-height:160px}
+  .car-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:28px}
+  .car-foot .car-dots{margin-top:0}
+  .car-fbtn{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:999px;padding:11px 20px;font:500 14px Inter,system-ui,sans-serif;cursor:pointer;transition:.2s}
+  .car-fbtn.car-next{background:var(--accent);border-color:var(--accent)}
+  .car-fbtn:hover{border-color:#fff}
+  .car-fbtn:disabled{opacity:.3;cursor:default}
+  .carousel{margin-top:80px;border-top:0;padding:44px 44px 36px;background:#2a2927;border:1px solid #3a3936;border-radius:28px;position:relative}
+  .car-top{padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid #3a3936}
+  .car-h{font:600 clamp(34px,4vw,48px)/1.05 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:#fff;margin:0 0 12px}
+  .car-top .car-intro{margin:0}
+  @media (max-width:820px){.carousel{padding:28px 20px}}
+  .arch-title{color:#fff!important}
+  .car-track{overflow-y:hidden;overscroll-behavior-x:contain}
+  .carousel{scroll-margin-top:96px}
+  section.tab{padding:60px 0 72px}
+  section.tab .head{margin-top:0}
+  footer.tab{padding:52px 0 36px}
+  @media (max-width:820px){section.tab{padding:44px 0 52px}}
+
+  /* impact bento v2 */
+  #impact .head{margin-bottom:36px}
+  .imp-bento2{display:grid;grid-template-columns:repeat(4,1fr);grid-template-areas:"vis vis qual qual" "hl m m fast" "hl l l fast";gap:14px}
+  .ib2{border-radius:24px;padding:28px 26px;border:1px solid transparent;position:relative;overflow:hidden}
+  .ib2 h3{font-size:21px;margin:0 0 14px}
+  .ib2 ul{margin:0;padding-left:18px;font-size:15.5px}.ib2 li{margin-bottom:8px}
+  .ib2 p{margin:0;font-size:15px;line-height:1.5}
+  .ib2-k{display:block;font:500 13px Inter,system-ui,sans-serif;margin-bottom:10px;opacity:.85}
+  .ib2-big{display:block;font:600 52px/1 Inter,system-ui,sans-serif;letter-spacing:-.04em}
+  .ib2-vis{grid-area:vis;background:#e6eaff;border-color:#d3dafc}.ib2-vis h3{color:var(--blue)}.ib2-vis ul{color:#2d3466}
+  .ib2-qual{grid-area:qual;background:#ffe5db;border-color:#fbd0c0}.ib2-qual h3{color:#c2401f}.ib2-qual ul{color:#5a2f22}
+  .ib2-hl{grid-area:hl;background:var(--accent);color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+  .ib2-hl .ib2-big{font-size:64px;margin-bottom:14px}
+  .ib2-m{grid-area:m;background:var(--blue);color:#fff}
+  .ib2-l{grid-area:l;background:var(--dark);color:#fff}
+  .ib2-fast{grid-area:fast;background:rgba(255,255,255,.7);border-color:var(--line);display:flex;flex-direction:column;justify-content:space-between}
+  .ib2-fast .ib2-k{color:var(--muted)}
+  .ib2-quote{font:500 24px/1.25 Inter,system-ui,sans-serif!important;letter-spacing:-.02em;color:var(--ink)}
+  .ib2-m,.ib2-l{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center}
+  .ib2-stat .ib2-big{font-size:40px;margin-bottom:8px}
+  .ib2-stat p{font-size:13.5px;opacity:.85}
+  .ib2 .ts{margin:0;max-width:none;background:transparent;border:0;padding:0;box-shadow:none}
+  .ib2 .ts1-top{color:rgba(255,255,255,.75)}
+  .ib2 .ts1-top .ts-num{color:#fff}.ib2 .ts1-top small{color:rgba(255,255,255,.6)}
+  .ib2 .ts1-track{border-color:rgba(255,255,255,.35)}
+  .ib2-m .ts1-top .count{color:#fff}
+  .ib2-m .ts1.go .ts1-track i{animation-name:tsLoopW}
+  .ib2-l .ts1-top .count{color:#ffb8a3}
+  .ib2-l .ts1.go .ts1-track i{animation-name:tsLoopD}
+  @keyframes tsLoopW{0%,10%{width:100%;background:rgba(255,255,255,.35);animation-timing-function:cubic-bezier(.5,0,.3,1)}50%{width:var(--a);background:#fff}88%{width:var(--a);background:#fff;animation-timing-function:ease-in-out}100%{width:100%;background:rgba(255,255,255,.35)}}
+  @keyframes tsLoopD{0%,10%{width:100%;background:#4a4844;animation-timing-function:cubic-bezier(.5,0,.3,1)}50%{width:var(--a);background:#ffb8a3}88%{width:var(--a);background:#ffb8a3;animation-timing-function:ease-in-out}100%{width:100%;background:#4a4844}}
+  @media (max-width:980px){.imp-bento2{grid-template-columns:1fr 1fr;grid-template-areas:"vis vis" "qual qual" "hl fast" "m m" "l l"}}
+  @media (max-width:600px){.imp-bento2{grid-template-columns:1fr;grid-template-areas:"vis" "qual" "hl" "m" "l" "fast"}.ib2-m,.ib2-l{grid-template-columns:1fr;gap:14px}}
+  .ib2-hl .ib2-big{font-size:54px;white-space:nowrap}
+  .ib2-m,.ib2-l{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+  .ib2-stat{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.ib2-stat .ib2-big{margin:0}
+  .ib2 .ts1-top>span:first-child{display:none}
+  .ib2 .ts1-top{justify-content:flex-start;margin-bottom:8px}
+  .ib2-quote{font-size:22px!important}
+  .ib2-m,.ib2-l{align-items:stretch;text-align:left}
+  .ib2-m>*,.ib2-l>*{width:100%;justify-content:flex-start}
+  .ib2 .ts1-top{display:flex;justify-content:flex-start!important;gap:10px}
+  .ib2-hl .ib2-big{font-size:46px}
+
+  /* contact: light, compact */
+  footer.tab{background:rgba(255,255,255,.55)!important;color:var(--ink)!important;border:1px solid var(--line)!important;padding:40px 0!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  footer.tab::before,footer.tab::after{display:none!important}
+  footer.tab .ct-grid{grid-template-columns:auto 1fr;gap:16px 40px;align-items:center}
+  footer.tab .ct-left h2{margin:0;font-size:clamp(36px,4vw,52px);color:var(--ink)}
+  footer.tab .ct-left h2 em{color:var(--accent)}
+  footer.tab .ct-tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+  footer.tab .ct-tile{flex-direction:row;align-items:baseline;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:12px 20px;white-space:nowrap;grid-column:auto}
+  footer.tab a.ct-tile:hover{border-color:var(--blue)}
+  footer.tab .ct-tile span{color:var(--muted);font-size:13px}
+  footer.tab .ct-tile b{color:var(--ink);font-size:15px;word-break:normal}
+  footer.tab .ct-grid .fine{color:var(--muted);margin-top:8px;font-size:12px}
+  @media (max-width:980px){footer.tab .ct-grid{grid-template-columns:1fr}footer.tab .ct-tiles{justify-content:flex-start}}
+  @media (max-width:520px){footer.tab .ct-tile{white-space:normal}}
+  footer.tab .ct-tile span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  footer.tab .ct-tile{padding:12px 20px;flex-wrap:nowrap}
+  footer.tab .ct-tiles{flex-wrap:nowrap}
+  @media (max-width:1100px){footer.tab .ct-tiles{flex-wrap:wrap}}
+  section.tab .head{margin-bottom:44px!important}
+  section.tab .head h2+p{margin-top:16px}
+  #work .head+.sk-run-hint,#work .sk-run-hint{margin-top:0}
+  .system ul.method-points{margin-top:0}
+
+  /* impact: visible glow */
+  #impact{background:rgba(251,250,247,.35)!important}
+  #impact::before,#impact::after{display:block!important;content:"";position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+  #impact::before{width:620px;height:420px;background:#ffc4ad;opacity:.85;top:-120px;right:-60px;bottom:auto;left:auto}
+  #impact::after{width:560px;height:420px;background:#c3ccff;opacity:.75;top:auto;bottom:-140px;left:-80px;right:auto}
+  /* contact: dark again, still compact */
+  footer.tab{background:var(--dark)!important;color:#fff!important;border-color:var(--dark)!important}
+  footer.tab .ct-left h2{color:#fff}
+  footer.tab .ct-left h2 em{color:#ffb8a3}
+  footer.tab .ct-tile{background:#2c2b29;border-color:#3a3936}
+  footer.tab .ct-tile b{color:#fff}
+  footer.tab a.ct-tile:hover{border-color:#ffb8a3}
+  footer.tab .ct-grid .fine{color:rgba(255,255,255,.45)}
+  footer.tab::before,footer.tab::after{display:block!important}
+  .ib2-k-lg{font:600 20px/1.25 Inter,system-ui,sans-serif!important;opacity:1!important;margin-bottom:14px!important}
+  .ib2-fast{justify-content:flex-end}
+  footer.tab::after{display:none!important}
+  footer.tab::before{opacity:.1!important}
+  .ib2-k-lg{text-wrap:balance;font-size:22px!important}
+  #impact::before{opacity:.35!important}
+  #impact::after{opacity:.3!important}
+  #impact{background:rgba(251,250,247,.6)!important}
+  .ib2-m{background:var(--dark)!important}.ib2-l{background:var(--blue)!important}
+  .ib2-m .ts1-top .count{color:#ffb8a3!important}.ib2-l .ts1-top .count{color:#fff!important}
+  .ib2-m .ts1.go .ts1-track i{animation-name:tsLoopD!important}.ib2-l .ts1.go .ts1-track i{animation-name:tsLoopW!important}
+  .car-tabs{display:inline-flex;gap:6px;padding:6px;background:#1e1e1e;border:1px solid #3a3936;border-radius:999px;margin-bottom:32px;flex-wrap:wrap}
+  .car-tab{border:0;background:transparent;color:rgba(255,255,255,.7);font:500 15px Inter,system-ui,sans-serif;padding:11px 20px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+  .car-tab:hover{color:#fff}
+  .car-tab.on{background:var(--accent);color:#fff}
+  .car-slide .example .ex-text>h3{display:none}
+  section.system::after{display:none!important}
+  /* side table of contents only */
+  nav ul.tabs{display:none!important}
+  @media (min-width:1024px){.toc{display:block!important}.nav-cta{display:inline-block}}
+  @media (min-width:1024px) and (max-width:1379px){body{padding-left:196px}.toc{left:20px}}
+  @media (max-width:820px){nav .wrap{padding-bottom:12px}}
+  @media (min-width:1024px) and (max-width:1379px){nav{margin-left:-196px;padding-left:196px}}
+  .toc{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important}
+  .toc ol{border-left:1px solid var(--line)!important}
+  .toc a{transition:color .25s,border-color .25s}
+  .toc.dark ol{border-left-color:rgba(255,255,255,.18)!important}
+  .toc.dark a{color:rgba(255,255,255,.5)}
+  .toc.dark a:hover,.toc.dark a.active{color:#fff}
+  header.tab{padding-bottom:40px!important}
+  header.tab{padding-bottom:72px!important}
+  /* impact bento: compact */
+  .imp-bento2{gap:12px}
+  .ib2{padding:20px 22px!important;border-radius:20px}
+  .ib2 h3{font-size:18px!important;margin-bottom:10px!important}
+  .ib2 ul{font-size:14px!important;line-height:1.5}.ib2 li{margin-bottom:5px!important}
+  .ib2 p{font-size:13.5px!important}
+  .ib2-stat .ib2-big{font-size:32px!important}
+  .ib2-hl .ib2-big{font-size:38px!important;margin-bottom:10px!important}
+  .ib2-k-lg{font-size:18px!important;margin-bottom:10px!important}
+  .ib2-quote{font-size:18px!important}
+  .ib2-m,.ib2-l{gap:12px!important}
+  .ib2 .ts1-track{height:16px}
+  .ib2 .ts1-top{margin-bottom:6px}.ib2 .ts1-top .ts-num{font-size:16px}
+  .ib2.ib2-fast p.ib2-quote{font:500 19px/1.3 Inter,system-ui,sans-serif!important}
+
+  /* header: floating pill + TH mark */
+  nav{position:sticky!important;top:12px!important;width:min(1040px,calc(100% - 32px));margin:12px auto 0!important;padding-left:0!important;border-radius:999px;border:1px solid rgba(255,255,255,.9)!important;border-bottom:1px solid rgba(255,255,255,.9)!important;background:rgba(255,255,255,.62)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 30px -20px rgba(28,25,22,.35)}
+  nav .wrap{height:64px!important;max-width:none!important;padding:0 10px 0 14px!important;flex-wrap:nowrap!important;padding-top:0!important}
+  nav .name{display:flex!important;align-items:center;gap:12px;width:auto!important;color:var(--ink)!important;text-transform:none!important;letter-spacing:-.01em!important;font-size:17px!important;font-weight:600!important}
+  .th{width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font:600 14px Inter,system-ui,sans-serif;letter-spacing:.02em;flex-shrink:0}
+  .nmtxt{display:flex;flex-direction:column;line-height:1.25}
+  nav .name .tagline{margin-top:1px}
+  .nav-cta{display:inline-block!important}
+  @media (min-width:1024px) and (max-width:1379px){nav{margin-left:auto!important}}
+  @media (max-width:820px){nav{width:calc(100% - 16px);margin-top:8px!important;top:8px!important}nav .wrap{height:58px!important}.nav-cta{padding:8px 14px!important;font-size:13px!important}nav .name{font-size:15px!important}.th{width:32px;height:32px;font-size:12px}nav .name .tagline{font-size:11px}}
+  [id]{scroll-margin-top:92px}
+  .ib2-vis{background:#ffe5db!important;border-color:#fbd0c0!important}.ib2-vis h3{color:#c2401f!important}.ib2-vis ul{color:#5a2f22!important}
+  .ib2-qual{background:#e6eaff!important;border-color:#d3dafc!important}.ib2-qual h3{color:var(--blue)!important}.ib2-qual ul{color:#2d3466!important}
+
+  /* header: full-width solid bar (TH mark kept) */
+  nav{position:sticky!important;top:0!important;width:auto!important;margin:0!important;border-radius:0!important;border:0!important;border-bottom:1px solid var(--line)!important;background:var(--bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;z-index:20!important}
+  nav .wrap{height:72px!important;max-width:1040px!important;margin:0 auto!important;padding:0 32px!important}
+  @media (min-width:1024px) and (max-width:1379px){nav{margin-left:-196px!important;padding-left:196px!important}}
+  @media (max-width:820px){nav{margin-top:0!important;top:0!important}nav .wrap{height:62px!important;padding:0 16px!important}}
+  [id]{scroll-margin-top:84px}
+  nav .wrap{max-width:none!important;padding:0 32px!important}
+  @media (min-width:1024px) and (max-width:1379px){nav{padding-left:0!important}}
+  @media (max-width:820px){nav .wrap{padding:0 16px!important}}
+  @media (max-width:600px){.car-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:18px}.car-tab{font-size:13px;padding:10px 8px;border-radius:14px;line-height:1.25}}
+
+  /* mobile table of contents */
+  .mtoc{display:none}
+  @media (max-width:1023px){
+    .mtoc{display:block;position:fixed;right:14px;bottom:14px;z-index:30}
+    .mtoc-btn{display:flex;align-items:center;gap:8px;background:var(--dark);color:#fff;border:0;border-radius:999px;padding:11px 16px;font:500 14px Inter,system-ui,sans-serif;box-shadow:0 12px 28px -12px rgba(0,0,0,.5);cursor:pointer}
+    .mtoc-ic{color:#ffb8a3;font-size:15px}
+    .mtoc-menu{position:absolute;right:0;bottom:56px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;min-width:210px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4);display:flex;flex-direction:column}
+    .mtoc-menu[hidden]{display:none}
+    .mtoc-menu a{padding:11px 14px;border-radius:12px;color:var(--ink);text-decoration:none;font-size:15px;border:0}
+    .mtoc-menu a.active{background:#ffe5db;color:#c2401f;font-weight:500}
+    section.tab{padding-bottom:40px}
+  }
+  /* impact: calmer palette */
+  .ib2-vis,.ib2-qual,.ib2-fast,.ib2-l{background:rgba(255,255,255,.75)!important;border-color:var(--line)!important}
+  .ib2-vis h3{color:var(--accent)!important}.ib2-qual h3{color:var(--blue)!important}
+  .ib2-vis ul,.ib2-qual ul{color:var(--soft)!important}
+  .ib2-l{color:var(--ink)!important}.ib2-l .ib2-big{color:var(--blue)}.ib2-l .ib2-stat p{color:var(--soft)}
+  .ib2-l .ts1-top .ts-num,.ib2-l .ts1-top .count{color:var(--ink)!important}.ib2-l .ts1-top small{color:var(--muted)!important}
+  .ib2-l .ts1-track{border-color:var(--line)!important}
+  .ib2-l .ts1.go .ts1-track i{animation-name:tsLoop!important}
+  section.tab,footer.tab{overflow:clip!important}
+  #impact::before{opacity:.22!important}
+  #impact::after{opacity:.55!important;width:900px!important;height:480px!important;left:10%!important;bottom:-200px!important;background:#b9c4ff!important}
+  #impact::after{left:-180px!important;width:640px!important;height:520px!important;bottom:-160px!important}
+  #impact::after{left:-260px!important;top:22%!important;bottom:auto!important;width:620px!important;height:560px!important;opacity:.6!important}
+  .ib2.ib2-l{background:var(--blue)!important;border-color:var(--blue)!important;color:#fff!important}
+  .ib2-l .ib2-big{color:#fff!important}.ib2-l .ib2-stat p{color:rgba(255,255,255,.85)!important}
+  .ib2-l .ts1-top .ts-num,.ib2-l .ts1-top .count{color:#fff!important}.ib2-l .ts1-top small{color:rgba(255,255,255,.65)!important}
+  .ib2-l .ts1-track{border-color:rgba(255,255,255,.35)!important}
+  .ib2-l .ts1.go .ts1-track i{animation-name:tsLoopW!important}
+  #impact::after{opacity:.28!important;width:480px!important;height:420px!important}
+  /* 15 min coral, total tile neutral */
+  .ib2.ib2-m{background:var(--accent)!important;border-color:var(--accent)!important}
+  .ib2-m .ts1-top .count{color:#fff!important}.ib2-m .ts1.go .ts1-track i{animation-name:tsLoopW!important}
+  .ib2.ib2-hl{background:rgba(255,255,255,.75)!important;border-color:var(--line)!important;color:var(--ink)!important}
+  .ib2-hl .ib2-k-lg{color:var(--ink)!important}.ib2-hl .ib2-big{color:var(--accent)!important}.ib2-hl p{color:var(--soft)!important}
+  .ib2.ib2-m{background:var(--blue)!important;border-color:var(--blue)!important}
+  .ib2.ib2-l{background:var(--accent)!important;border-color:var(--accent)!important}
+  footer.tab .ct-left h2 em{font-family:Caveat,cursive;font-style:normal;font-weight:600;font-size:1.3em;letter-spacing:0;display:inline-block;transform:rotate(-3deg);margin-left:4px;color:#ffb8a3}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
-  <div class="name">Tatiana Hernandez</div>
+  <div class="name"><span class="th" aria-hidden="true">TH</span><span class="nmtxt"><span class="nm1">Tatiana Hernandez</span><span class="tagline">AI-native executive operations</span></span></div>
   <ul class="tabs">
     <li><a href="#overview" data-go="overview">Overview</a></li>
     <li><a href="#approach" data-go="approach">Approach</a></li>
@@ -701,27 +1113,43 @@
     <li><a href="#impact" data-go="impact">Impact</a></li>
     <li><a href="#contact" data-go="contact">Contact</a></li>
   </ul>
+  <a href="#contact" class="nav-cta">Get in touch</a>
 </div></nav>
 
-<header class="tab" data-tab="overview"><div class="wrap">
-  <div class="label">AI-native executive operations</div>
-  <h1>I build the AI systems that help run a CEO's office, with the <em>human judgment and context</em> an executive can trust.</h1>
-  <p class="lede">Nearly 10 years supporting C-suite leaders, now Operations Manager &amp; Executive Assistant in the Office of the CEO. I design and build Claude skills, artifacts and workflows that take repeatable work off the executive office, while a human signs off on every decision that matters.</p>
-  <a href="#contact" class="hero-cta">Get in touch</a>
-
-  <div class="stats-wrap">
-  <div class="stats-cap"><i class="live"></i>Built so far, and still counting</div>
-  <div class="stats">
-    <div class="stat"><span class="num" data-count="12">12</span><span>executive-office workstreams optimized with AI</span></div>
-    <div class="stat"><span class="num" data-count="7">7</span><span>custom AI skills built and in daily use</span></div>
-    <div class="stat"><span class="num" data-count="12" data-suffix="+">12+</span><span>tools connected, from Google Workspace to Asana, Slack and Canva</span></div>
+<div class="page-glow" aria-hidden="true"></div>
+<div class="mtoc" aria-label="Sections">
+  <div class="mtoc-menu" id="mtocMenu" hidden>
+    <a href="#overview" data-go="overview">Overview</a><a href="#approach" data-go="approach">Approach</a><a href="#work" data-go="work">Claude skills built</a><a href="#method" data-go="method">Artifact architecture</a><a href="#impact" data-go="impact">Impact</a><a href="#contact" data-go="contact">Contact</a>
   </div>
+  <button class="mtoc-btn" type="button" aria-expanded="false" aria-controls="mtocMenu"><span class="mtoc-ic">☰</span><span class="mtoc-cur">Overview</span></button>
+</div>
+<aside class="toc" aria-label="On this page"><ol>
+  <li><a href="#overview" data-go="overview">Overview</a></li>
+  <li><a href="#approach" data-go="approach">Approach</a></li>
+  <li><a href="#work" data-go="work">Claude skills built</a></li>
+  <li><a href="#method" data-go="method">Artifact architecture</a></li>
+  <li><a href="#impact" data-go="impact">Impact</a></li>
+  <li><a href="#contact" data-go="contact">Contact</a></li>
+</ol></aside>
+<header class="tab" id="overview" data-tab="overview">
+<div class="ov-glow g1"></div><div class="ov-glow g2"></div>
+<div class="wrap ov-grid">
+  <div class="ov-text">
+    <h1>I build the AI systems that help run a CEO's office, with the <em>human judgment and context</em> an executive can trust.</h1>
+    <p class="lede">Nearly 10 years supporting C-suite leaders, now Operations Manager &amp; Executive Assistant in the Office of the CEO. I design and build Claude skills, artifacts and workflows that take repeatable work off the executive office, while a human signs off on every decision that matters.</p>
+  </div>
+  <div class="ov-side">
+    <div class="ov-tiles">
+      <div class="tile b"><span class="num" data-count="12">12</span><small>executive-office workstreams optimized with AI</small></div>
+      <div class="tile"><span class="num" data-count="7">7</span><small>custom AI skills built and in daily use</small></div>
+      <div class="tile"><span class="num" data-count="12" data-suffix="+">12+</span><small>tools connected, from Google Workspace to Asana, Slack and Canva</small></div>
+    </div>
+    <p class="ov-note">↑ built so far, and still counting</p>
   </div>
 </div></header>
 
-<section class="tab" data-tab="approach"><div class="wrap">
+<section class="tab" id="approach" data-tab="approach"><div class="wrap">
   <div class="head">
-    <div class="label">01 — Approach</div>
     <div>
       <h2>My <em>principles</em> for working with AI</h2>
       <p>Vibe coding is easy. The hard part is building AI-enabled systems with the quality and reliability business operations need. These six principles are how I do it.</p>
@@ -732,123 +1160,14 @@
     <li><span class="label">ii.</span><h3>Nothing goes out without human approval</h3><div class="pbody"><div><p>Tools can read, draft and recommend freely. Nothing is sent, changed or published until a person reviews and approves it.</p></div></div></li>
     <li><span class="label">iii.</span><h3>Test before trusting</h3><div class="pbody"><div><p>Before anything goes into daily use, whether a skill, an automation or a dashboard, it's tested against cases with known right answers and iterated on until the output is repeatable.</p></div></div></li>
     <li><span class="label">iv.</span><h3>Close every loop</h3><div class="pbody"><div><p>A passive loop waits for someone to check a report or notice something slipped. An active loop pushes the update, follows up and confirms the work is done. Every system should be an active loop, so nothing gets lost between discussion and execution.</p></div></div></li>
-    <li><span class="label">v.</span><h3>Build skills, not one-off prompts</h3><div class="pbody"><div><p>A skill turns institutional knowledge and instructions into a repeatable playbook, with written guardrails and boundaries. Anyone who runs the skill gets the same result, every time.</p><a class="to-method" href="#work">See how it works →</a></div></div></li>
-    <li><span class="label">vi.</span><h3>The source of truth lives outside the chat</h3><div class="pbody"><div><p>AI memory has limits, so the real records live in shared platforms like Asana, Sheets and the calendar. Artifacts read from them live and turn the data into visuals the whole team can work from.</p><a class="to-method" href="#method">See how it works →</a></div></div></li>
+    <li><span class="label">v.</span><h3>Build skills, not one-off prompts</h3><div class="pbody"><div><p>A skill turns institutional knowledge and instructions into a repeatable playbook, with written guardrails and boundaries. Anyone who runs the skill gets the same result, every time.</p><a class="to-method" href="#work">See how it works</a></div></div></li>
+    <li><span class="label">vi.</span><h3>The source of truth lives outside the chat</h3><div class="pbody"><div><p>AI memory has limits, so the real records live in shared platforms like Asana, Sheets and the calendar. Artifacts read from them live and turn the data into visuals the whole team can work from.</p><a class="to-method" href="#method">See how it works</a></div></div></li>
   </ul>
 </div></section>
 
-<section class="tab system" data-tab="method"><div class="wrap">
+<section class="tab" id="work" data-tab="work"><div class="wrap">
   <div class="head">
-    <div class="label">03 — Artifact architecture</div>
-    <div>
-      <h2>Claude is the engine, <em>not the filing cabinet</em></h2>
-      <p>Claude connects to the tools the team already uses, does the work, and leaves the records where everyone can see them. Artifacts built on top turn that data into live, shareable views.</p>
-    </div>
-  </div>
-  <ul class="method-points">
-    <li><h3>Live data, every time</h3><p>Each run reads the current calendar, board or sheet, never a remembered copy.</p></li>
-    <li><h3>Shareable by default</h3><p>Artifacts built on top can be shared with anyone, so the whole team works from the same view.</p></li>
-    <li><h3>Built to outlast tools</h3><p>If a tool or model changes, the records stay put and the work keeps going.</p></li>
-  </ul>
-  <div class="orbit">
-    <div class="ring"></div><div class="ring two"></div>
-    <svg class="orbit-net" viewBox="0 0 100 100" aria-hidden="true"><line class="ln" x1="50.00" y1="37.00" x2="50.00" y2="14.00"/><line class="ln" x1="57.64" y1="39.48" x2="71.16" y2="20.88"/><line class="ln" x1="62.36" y1="45.98" x2="84.24" y2="38.88"/><line class="ln" x1="62.36" y1="54.02" x2="84.24" y2="61.12"/><line class="ln" x1="57.64" y1="60.52" x2="71.16" y2="79.12"/><line class="ln" x1="50.00" y1="63.00" x2="50.00" y2="86.00"/><line class="ln" x1="42.36" y1="60.52" x2="28.84" y2="79.12"/><line class="ln" x1="37.64" y1="54.02" x2="15.76" y2="61.12"/><line class="ln" x1="37.64" y1="45.98" x2="15.76" y2="38.88"/><line class="ln" x1="42.36" y1="39.48" x2="28.84" y2="20.88"/><g class="pks"><circle class="pk in" r="0.9"><animateMotion dur="1.1s" begin="0.00s;in0.end+4.90s" id="in0" path="M50.00,14.00 L50.00,37.00" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="0.00s;in0.end+4.90s" fill="freeze"/></circle><circle class="pk out" r="0.75"><animateMotion dur="1.1s" begin="1.60s;out0.end+4.90s" id="out0" path="M50.00,37.00 L50.00,14.00" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="1.60s;out0.end+4.90s" fill="freeze"/></circle><circle class="pk in" r="0.9"><animateMotion dur="1.1s" begin="0.60s;in1.end+4.90s" id="in1" path="M71.16,20.88 L57.64,39.48" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="0.60s;in1.end+4.90s" fill="freeze"/></circle><circle class="pk out" r="0.75"><animateMotion dur="1.1s" begin="2.20s;out1.end+4.90s" id="out1" path="M57.64,39.48 L71.16,20.88" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="2.20s;out1.end+4.90s" fill="freeze"/></circle><circle class="pk in" r="0.9"><animateMotion dur="1.1s" begin="1.20s;in2.end+4.90s" id="in2" path="M84.24,38.88 L62.36,45.98" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="1.20s;in2.end+4.90s" fill="freeze"/></circle><circle class="pk out" r="0.75"><animateMotion dur="1.1s" begin="2.80s;out2.end+4.90s" id="out2" path="M62.36,45.98 L84.24,38.88" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="2.80s;out2.end+4.90s" fill="freeze"/></circle><circle class="pk in" r="0.9"><animateMotion dur="1.1s" begin="1.80s;in3.end+4.90s" id="in3" path="M84.24,61.12 L62.36,54.02" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="1.80s;in3.end+4.90s" fill="freeze"/></circle><circle class="pk out" r="0.75"><animateMotion dur="1.1s" begin="3.40s;out3.end+4.90s" id="out3" path="M62.36,54.02 L84.24,61.12" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="3.40s;out3.end+4.90s" fill="freeze"/></circle><circle class="pk in" r="0.9"><animateMotion dur="1.1s" begin="2.40s;in4.end+4.90s" id="in4" path="M71.16,79.12 L57.64,60.52" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="2.40s;in4.end+4.90s" fill="freeze"/></circle><circle class="pk out" r="0.75"><animateMotion dur="1.1s" begin="4.00s;out4.end+4.90s" id="out4" path="M57.64,60.52 L71.16,79.12" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="4.00s;out4.end+4.90s" fill="freeze"/></circle><circle class="pk in" r="0.9"><animateMotion dur="1.1s" begin="3.00s;in5.end+4.90s" id="in5" path="M50.00,86.00 L50.00,63.00" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="3.00s;in5.end+4.90s" fill="freeze"/></circle><circle class="pk out" r="0.75"><animateMotion dur="1.1s" begin="4.60s;out5.end+4.90s" id="out5" path="M50.00,63.00 L50.00,86.00" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="4.60s;out5.end+4.90s" fill="freeze"/></circle><circle class="pk in" r="0.9"><animateMotion dur="1.1s" begin="3.60s;in6.end+4.90s" id="in6" path="M28.84,79.12 L42.36,60.52" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="3.60s;in6.end+4.90s" fill="freeze"/></circle><circle class="pk out" r="0.75"><animateMotion dur="1.1s" begin="5.20s;out6.end+4.90s" id="out6" path="M42.36,60.52 L28.84,79.12" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="5.20s;out6.end+4.90s" fill="freeze"/></circle><circle class="pk in" r="0.9"><animateMotion dur="1.1s" begin="4.20s;in7.end+4.90s" id="in7" path="M15.76,61.12 L37.64,54.02" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="4.20s;in7.end+4.90s" fill="freeze"/></circle><circle class="pk out" r="0.75"><animateMotion dur="1.1s" begin="5.80s;out7.end+4.90s" id="out7" path="M37.64,54.02 L15.76,61.12" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="5.80s;out7.end+4.90s" fill="freeze"/></circle><circle class="pk in" r="0.9"><animateMotion dur="1.1s" begin="4.80s;in8.end+4.90s" id="in8" path="M15.76,38.88 L37.64,45.98" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="4.80s;in8.end+4.90s" fill="freeze"/></circle><circle class="pk out" r="0.75"><animateMotion dur="1.1s" begin="6.40s;out8.end+4.90s" id="out8" path="M37.64,45.98 L15.76,38.88" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="6.40s;out8.end+4.90s" fill="freeze"/></circle><circle class="pk in" r="0.9"><animateMotion dur="1.1s" begin="5.40s;in9.end+4.90s" id="in9" path="M28.84,20.88 L42.36,39.48" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="5.40s;in9.end+4.90s" fill="freeze"/></circle><circle class="pk out" r="0.75"><animateMotion dur="1.1s" begin="7.00s;out9.end+4.90s" id="out9" path="M42.36,39.48 L28.84,20.88" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="7.00s;out9.end+4.90s" fill="freeze"/></circle></g></svg>
-    <div class="core"><b>Claude</b><small>skills · connectors<br>schedules</small></div>
-    <div class="node" style="--d:0.00s;left:50.0%;top:10.0%">Google Calendar</div>
-    <div class="node" style="--d:0.60s;left:73.5%;top:17.6%">Asana</div>
-    <div class="node" style="--d:1.20s;left:88.0%;top:37.6%">Basecamp</div>
-    <div class="node" style="--d:1.80s;left:88.0%;top:62.4%">Slack</div>
-    <div class="node" style="--d:2.40s;left:73.5%;top:82.4%">Zoom</div>
-    <div class="node" style="--d:3.00s;left:50.0%;top:90.0%">PowerPoint</div>
-    <div class="node" style="--d:3.60s;left:26.5%;top:82.4%">Canva</div>
-    <div class="node" style="--d:4.20s;left:12.0%;top:62.4%">Figma</div>
-    <div class="node" style="--d:4.80s;left:12.0%;top:37.6%">Docs &amp; Slides</div>
-    <div class="node" style="--d:5.40s;left:26.5%;top:17.6%">Drive &amp; Sheets</div>
-  </div>
-  <div class="orbit-legend"><span><i style="background:#ffb8a3"></i>Reads live data in</span><span><i style="background:#7f95ff"></i>Sends drafts and updates out, after approval</span></div>
-  <div class="ex-break">
-    <h2>Examples</h2>
-    <p>Two custom Claude artifacts built with principle vi in mind: the source of truth lives outside the chat. Both are recreated here with sample data.</p>
-  </div>
-  <div class="examples">
-    <div class="example">
-      <div class="ex-text">
-        <h3>1. CEO Operations Dashboard</h3>
-        <dl class="ex-facets">
-          <div><dt>Need</dt><dd>One place to run the CEO office's operating rhythm: open actions and follow-ups, talking points for upcoming meetings, and who to meet during travel.</dd></div>
-          <div><dt>How it works</dt><dd>The dashboard pulls everything from Asana. Claude only lays the data out visually; Asana stays the source of truth, so any update made there shows up here on its own.</dd></div>
-          <div><dt>Result</dt><dd>Everything the CEO office tracks now lives in one clear view instead of across several tools. Custom features are built around the team's needs, like flagging overdue items and a calendar view that rolls forward on its own, dropping each week once it's past. It's built to be shared, so other members of the CEO office work from the same live view and everyone stays aligned.</dd></div>
-        </dl>
-        
-      </div>
-      <figure class="shot">
-        <span class="shot-tag">Sample data</span>
-        <div class="ops">
-          <div class="ops-hdr"><div><b>CEO Operations Dashboard</b><small>6 Weeks · Talking Points · Travel</small></div><div class="r"><b>Read-only snapshot</b><small>Exported January 12</small></div></div>
-          <div class="ops-sec">
-            <div class="ops-sec-hdr"><b>6 Weeks at a Glance</b><small>Jan 10 – Feb 20</small></div>
-            <div class="ops-week">
-              <div class="ops-grid six"><div class="c"></div><div class="dow">Sun</div><div class="dow">Mon</div><div class="dow">Tue</div><div class="dow">Wed</div><div class="dow">Thu</div><div class="dow">Fri</div><div class="dow">Sat</div><div class="wk">Jan 10</div><div class="cell past"><span class="n p">10</span></div><div class="cell past"><span class="n p">11</span></div><div class="cell today"><span class="n t">12</span><div class="note y">Heard back from the foundation about the intro?</div><div class="note y">Track a 1:1 with the new board member</div></div><div class="cell"><span class="n">13</span><div class="note pu">Review partner one-pager before Thursday</div></div><div class="cell"><span class="n">14</span><div class="note y">Re-ping conference organizers about the panel</div></div><div class="cell"><span class="n">15</span></div><div class="cell"><span class="n">16</span></div><div class="wk">Jan 17</div><div class="cell"><span class="n">17</span></div><div class="cell"><span class="n">18</span><div class="note pu">Prep remarks for the partner summit</div></div><div class="cell"><span class="n">19</span></div><div class="cell"><span class="n">20</span></div><div class="cell"><span class="n">21</span><div class="note y">Did the university send the MOU draft?</div></div><div class="cell"><span class="n">22</span></div><div class="cell"><span class="n">23</span></div><div class="wk">Jan 24</div><div class="cell"><span class="n">24</span></div><div class="cell"><span class="n">25</span></div><div class="cell"><span class="n">26</span><div class="note y">Follow up on the investor dinner intros</div></div><div class="cell"><span class="n">27</span></div><div class="cell"><span class="n">28</span></div><div class="cell"><span class="n">29</span><div class="note pu">Approve Q1 travel plan</div></div><div class="cell"><span class="n">30</span></div><div class="wk">Jan 31</div><div class="cell"><span class="n">31</span></div><div class="cell"><span class="n">1</span></div><div class="cell"><span class="n">2</span></div><div class="cell"><span class="n">3</span><div class="note y">When is the partnership announcement?</div></div><div class="cell"><span class="n">4</span></div><div class="cell"><span class="n">5</span></div><div class="cell"><span class="n">6</span></div><div class="wk">Feb 7</div><div class="cell"><span class="n">7</span></div><div class="cell"><span class="n">8</span><div class="note pu">Read board pre-reads</div></div><div class="cell"><span class="n">9</span></div><div class="cell"><span class="n">10</span></div><div class="cell"><span class="n">11</span><div class="note y">Check in with the new program lead</div></div><div class="cell"><span class="n">12</span></div><div class="cell"><span class="n">13</span></div><div class="wk">Feb 14</div><div class="cell"><span class="n">14</span></div><div class="cell"><span class="n">15</span></div><div class="cell"><span class="n">16</span><div class="note y">Re-ping the ambassador’s office after the summit</div></div><div class="cell"><span class="n">17</span></div><div class="cell"><span class="n">18</span></div><div class="cell"><span class="n">19</span></div><div class="cell"><span class="n">20</span></div></div>
-              <div class="ops-over"><div class="oh">⚠️ Overdue</div><div class="ob"><span class="tag">↳ Thu, Jan 7</span><div class="note y past">Reach back out to the former advisor about the new program</div></div></div>
-            </div>
-          </div>
-          <div class="ops-sec">
-            <div class="ops-sec-hdr"><b>Meeting Talking Points</b><small>Sorted by date</small></div>
-            <div class="ops-agendas">
-              <div class="ag"><div class="ag-h" style="background:linear-gradient(135deg,#005f4b,#00796b)"><b>Board member 1:1</b><span>Jan 14</span></div><ul><li class="done">Share the program impact summary</li><li>Ask for intros ahead of the summit</li><li>Confirm next quarter’s check-in</li></ul></div>
-              <div class="ag"><div class="ag-h" style="background:linear-gradient(135deg,#7b1fa2,#9c27b0)"><b>Partner foundation CEO</b><span class="nd">No date set</span></div><ul><li>Joint announcement timing</li><li>Who leads the next working session?</li></ul></div>
-              <div class="ag"><div class="ag-h" style="background:linear-gradient(135deg,#1565c0,#1976d2)"><b>Investor lunch</b><span>Jan 20</span></div><ul><li>Recap of the last funding round</li><li>Interest in the new program areas</li></ul></div>
-            </div>
-          </div>
-          <div class="ops-sec">
-            <div class="ops-sec-hdr"><b>In-Person Travel Meeting Tracker</b><small>P1 Must Meet · P2 If Time · P3 Nice to Have</small></div>
-            <div class="ops-travel">
-              <div class="city"><div class="ch" style="background:linear-gradient(135deg,#1565c0,#1976d2)">NYC</div><div class="cb"><span class="pl p1">P1 — Must Meet</span><div class="ps p1">Foundation CEO</div><div class="ps p1">Board chair</div><span class="pl p2">P2 — If Time</span><div class="ps p2">Museum director</div><span class="pl p3">P3 — Nice to Have</span><div class="ps p3">Journalist (health desk)</div></div></div>
-              <div class="city"><div class="ch" style="background:linear-gradient(135deg,#4527a0,#5e35b1)">London</div><div class="cb"><span class="pl p1">P1 — Must Meet</span><div class="ps p1">Science funder lead</div><div class="ps p1">Board member</div><span class="pl p2">P2 — If Time</span><div class="ps p2">University vice-chancellor</div><div class="ps p2">AI research lead</div></div></div>
-              <div class="city"><div class="ch" style="background:linear-gradient(135deg,#00695c,#00897b)">Bay Area</div><div class="cb"><span class="pl p1">P1 — Must Meet</span><div class="ps p1">Tech company CFO</div><span class="pl p2">P2 — If Time</span><div class="ps p2">Venture investor</div><span class="pl p3">P3 — Nice to Have</span><div class="ps p3">Startup founder</div></div></div>
-              <div class="city"><div class="ch" style="background:linear-gradient(135deg,#1a237e,#283593)">Singapore</div><div class="cb"><span class="pl p1">P1 — Must Meet</span><div class="ps p1">Sovereign fund lead</div><span class="pl p2">P2 — If Time</span><div class="ps p2">Health ministry advisor</div></div></div>
-            </div>
-          </div>
-        </div>
-      </figure>
-    </div>
-
-    <div class="example">
-      <div class="ex-text">
-        <h3>2. Meeting Scheduling Dashboard</h3>
-        <dl class="ex-facets">
-          <div><dt>Need</dt><dd>One list of every meeting still waiting to be scheduled, and a clear view of how much free time the CEO has each month, so time is allocated on purpose and trade-off conversations start from real supply and demand.</dd></div>
-          <div><dt>How it works</dt><dd>Free hours for each month are calculated from the CEO's calendar, and outstanding meetings are pulled from a shared Google Sheet. Claude only lays the data out visually; the calendar and the sheet stay the source of truth.</dd></div>
-          <div><dt>Result</dt><dd>Scheduling becomes a deliberate conversation instead of a scramble. The CEO office can see what fits each month, flag what's high priority and decide together what to move.</dd></div>
-        </dl>
-      </div>
-      <figure class="shot">
-        <span class="shot-tag">Sample data</span>
-        <div class="sch">
-          <h4>Meeting Scheduling Dashboard</h4>
-          <div class="sch-btns"><span>Refresh all months from calendar</span><span>Reload meetings from sheet</span><em>Loaded from the sheet 9:02 AM</em></div>
-          <div class="sch-months">
-            <div class="mo hot"><b>January</b><span class="hot-tag">High demand</span><div class="big">6 <small>hours free</small></div><p>Of these 6 hours, 5 are blocked as focus time. More meetings are waiting than there is time: decide what to move, or give up some focus time.</p><div class="pb"><i style="width:21%"></i></div><small>1¼ hours placed of 6 hours</small></div>
-            <div class="mo"><b>February</b><div class="big">11 <small>hours free</small></div><p>Of these 11 hours, 4 are blocked as focus time. Decide whether to give some up to fit in more meetings.</p><div class="pb"><i style="width:5%"></i></div><small>½ hour placed of 11 hours</small></div>
-            <div class="mo"><b>March</b><div class="big">8 <small>hours free</small></div><p>Of these 8 hours, 3 are blocked as focus time. Decide whether to give some up to fit in more meetings.</p><div class="pb"><i style="width:0"></i></div><small>0 hours placed of 8 hours</small></div>
-          </div>
-          <h5>Outstanding meetings (4)</h5>
-          <div class="sch-scroll"><table class="sch-tbl">
-            <tr><th>#</th><th>Status</th><th></th><th>Contact</th><th>Context</th><th>Length</th><th>Allocation</th><th>CEO notes</th></tr>
-            <tr class="hi"><td>1</td><td><span class="st red">Haven't started</span></td><td><span class="hp on">Hi pri</span></td><td><b>Partner foundation — program lead</b></td><td>Intro to the new global program; email is out</td><td>30 min</td><td><span class="alloc">January</span></td><td class="ceo">Make time before the summit</td></tr>
-            <tr><td>2</td><td><span class="st lb">Holding (me)</span></td><td><span class="hp">Hi pri</span></td><td><b>University research partner</b></td><td>After the quiet week in January</td><td>30 min</td><td><span class="alloc">February</span></td><td class="ceo"></td></tr>
-            <tr><td>3</td><td><span class="st bl">Holding (other)</span></td><td><span class="hp">Hi pri</span></td><td><b>Industry advisor</b></td><td>Could the program team take this instead?</td><td>30 min</td><td><span class="alloc none">Unassigned</span></td><td class="ceo">Fine to delegate</td></tr>
-            <tr><td>4</td><td><span class="st ye">Offered options</span></td><td><span class="hp">Hi pri</span></td><td><b>Board member 1:1</b></td><td>Monthly check-in</td><td>45 min</td><td><span class="alloc">January</span></td><td class="ceo">Keep this monthly</td></tr>
-          </table></div>
-        </div>
-      </figure>
-    </div>
-  </div>
-</div></section>
-
-<section class="tab" data-tab="work"><div class="wrap">
-  <div class="head">
-    <div class="label">02 — Claude skills built</div>
+    <div class="label sec">Claude skills built</div>
     <div>
       <h2>What a <em>skill</em> looks like</h2>
       <p>A skill is a written playbook Claude follows. Here are four of mine, with the guardrails and rules I wrote into each.</p>
@@ -973,91 +1292,191 @@
 </div>
 </div></section>
 
-<section class="tab impact" data-tab="impact"><div class="wrap">
+<section class="tab system" id="method" data-tab="method"><div class="wrap">
   <div class="head">
-    <div class="label">04 — Impact</div>
+    <div class="label sec">Artifact architecture</div>
     <div>
-      <h2><em>Impact</em> on executive operations</h2>
-      <p>Since bringing AI tools into the CEO office, here's what changed.</p>
+      <h2>Claude is the engine, <em>not the filing cabinet</em></h2>
+      <p>Claude connects to the tools the team already uses, does the work, and leaves the records where everyone can see them. Artifacts built on top turn that data into live, shareable views.</p>
     </div>
   </div>
-  <div class="imp-list">
-    <div class="imp-row">
-      <h3>Visibility and alignment</h3>
-      <ul>
-        <li>Trade-off conversations about the CEO's time start from real supply and demand, not guesses</li>
-        <li>Focus and reading time are protected by design, and giving any up for calls is a deliberate choice</li>
-        <li>Everything the CEO office tracks lives in one live view, so the whole team stays aligned</li>
-      </ul>
-    </div>
-    <div class="imp-row">
-      <h3>Quality and consistency</h3>
-      <ul>
-        <li>The CEO's preferences are applied every time, because they're written into the skills, not kept in one person's memory</li>
-        <li>Gaps get flagged, not guessed: if something is missing, Claude says so</li>
-        <li>The process is written down and teachable, so it's covered when someone is out</li>
-      </ul>
-    </div>
-    <div class="imp-row">
-      <h3>Time and speed</h3>
-      <div>
-        <ul>
-          <li>15 min back on every meeting request, and ~2 hours back on every program launch plan</li>
-          <li>It adds up: some weeks bring 17+ meeting requests and two program launches, which is ~8¼ hours saved in a single week, time that goes back to the CEO's priorities</li>
-          <li>A faster CEO office unblocks the rest of the organization</li>
-        </ul>
-        <div class="ts ts1" data-from="20" data-to="5">
-          <div class="ts1-top"><span>One meeting request</span><span class="ts-num"><b class="count">20</b> min <small>was ~20 min</small></span></div>
-          <div class="ts1-track"><i style="--a:25%"></i></div>
-          
+  <ul class="method-points">
+    <li><h3>Live data, every time</h3><p>Each run reads the current calendar, board or sheet, never a remembered copy.</p></li>
+    <li><h3>Shareable by default</h3><p>Artifacts built on top can be shared with anyone, so the whole team works from the same view.</p></li>
+    <li><h3>Built to outlast tools</h3><p>If a tool or model changes, the records stay put and the work keeps going.</p></li>
+  </ul>
+  <div class="arch">
+    <h3 class="arch-title">A visual example of the architecture</h3>
+
+  <div class="orbit">
+    <div class="ring"></div><div class="ring two"></div>
+    <svg class="orbit-net" viewBox="0 0 100 100" aria-hidden="true"><line class="ln" x1="50.00" y1="37.00" x2="50.00" y2="14.00"/><line class="ln" x1="57.64" y1="39.48" x2="71.16" y2="20.88"/><line class="ln" x1="62.36" y1="45.98" x2="84.24" y2="38.88"/><line class="ln" x1="62.36" y1="54.02" x2="84.24" y2="61.12"/><line class="ln" x1="57.64" y1="60.52" x2="71.16" y2="79.12"/><line class="ln" x1="50.00" y1="63.00" x2="50.00" y2="86.00"/><line class="ln" x1="42.36" y1="60.52" x2="28.84" y2="79.12"/><line class="ln" x1="37.64" y1="54.02" x2="15.76" y2="61.12"/><line class="ln" x1="37.64" y1="45.98" x2="15.76" y2="38.88"/><line class="ln" x1="42.36" y1="39.48" x2="28.84" y2="20.88"/><g class="pks"><circle class="pk in" r="0.9"><animateMotion dur="1.1s" begin="0.00s;in0.end+4.90s" id="in0" path="M50.00,14.00 L50.00,37.00" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="0.00s;in0.end+4.90s" fill="freeze"/></circle><circle class="pk out" r="0.75"><animateMotion dur="1.1s" begin="1.60s;out0.end+4.90s" id="out0" path="M50.00,37.00 L50.00,14.00" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="1.60s;out0.end+4.90s" fill="freeze"/></circle><circle class="pk in" r="0.9"><animateMotion dur="1.1s" begin="0.60s;in1.end+4.90s" id="in1" path="M71.16,20.88 L57.64,39.48" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="0.60s;in1.end+4.90s" fill="freeze"/></circle><circle class="pk out" r="0.75"><animateMotion dur="1.1s" begin="2.20s;out1.end+4.90s" id="out1" path="M57.64,39.48 L71.16,20.88" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="2.20s;out1.end+4.90s" fill="freeze"/></circle><circle class="pk in" r="0.9"><animateMotion dur="1.1s" begin="1.20s;in2.end+4.90s" id="in2" path="M84.24,38.88 L62.36,45.98" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="1.20s;in2.end+4.90s" fill="freeze"/></circle><circle class="pk out" r="0.75"><animateMotion dur="1.1s" begin="2.80s;out2.end+4.90s" id="out2" path="M62.36,45.98 L84.24,38.88" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="2.80s;out2.end+4.90s" fill="freeze"/></circle><circle class="pk in" r="0.9"><animateMotion dur="1.1s" begin="1.80s;in3.end+4.90s" id="in3" path="M84.24,61.12 L62.36,54.02" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="1.80s;in3.end+4.90s" fill="freeze"/></circle><circle class="pk out" r="0.75"><animateMotion dur="1.1s" begin="3.40s;out3.end+4.90s" id="out3" path="M62.36,54.02 L84.24,61.12" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="3.40s;out3.end+4.90s" fill="freeze"/></circle><circle class="pk in" r="0.9"><animateMotion dur="1.1s" begin="2.40s;in4.end+4.90s" id="in4" path="M71.16,79.12 L57.64,60.52" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="2.40s;in4.end+4.90s" fill="freeze"/></circle><circle class="pk out" r="0.75"><animateMotion dur="1.1s" begin="4.00s;out4.end+4.90s" id="out4" path="M57.64,60.52 L71.16,79.12" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="4.00s;out4.end+4.90s" fill="freeze"/></circle><circle class="pk in" r="0.9"><animateMotion dur="1.1s" begin="3.00s;in5.end+4.90s" id="in5" path="M50.00,86.00 L50.00,63.00" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="3.00s;in5.end+4.90s" fill="freeze"/></circle><circle class="pk out" r="0.75"><animateMotion dur="1.1s" begin="4.60s;out5.end+4.90s" id="out5" path="M50.00,63.00 L50.00,86.00" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="4.60s;out5.end+4.90s" fill="freeze"/></circle><circle class="pk in" r="0.9"><animateMotion dur="1.1s" begin="3.60s;in6.end+4.90s" id="in6" path="M28.84,79.12 L42.36,60.52" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="3.60s;in6.end+4.90s" fill="freeze"/></circle><circle class="pk out" r="0.75"><animateMotion dur="1.1s" begin="5.20s;out6.end+4.90s" id="out6" path="M42.36,60.52 L28.84,79.12" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="5.20s;out6.end+4.90s" fill="freeze"/></circle><circle class="pk in" r="0.9"><animateMotion dur="1.1s" begin="4.20s;in7.end+4.90s" id="in7" path="M15.76,61.12 L37.64,54.02" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="4.20s;in7.end+4.90s" fill="freeze"/></circle><circle class="pk out" r="0.75"><animateMotion dur="1.1s" begin="5.80s;out7.end+4.90s" id="out7" path="M37.64,54.02 L15.76,61.12" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="5.80s;out7.end+4.90s" fill="freeze"/></circle><circle class="pk in" r="0.9"><animateMotion dur="1.1s" begin="4.80s;in8.end+4.90s" id="in8" path="M15.76,38.88 L37.64,45.98" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="4.80s;in8.end+4.90s" fill="freeze"/></circle><circle class="pk out" r="0.75"><animateMotion dur="1.1s" begin="6.40s;out8.end+4.90s" id="out8" path="M37.64,45.98 L15.76,38.88" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="6.40s;out8.end+4.90s" fill="freeze"/></circle><circle class="pk in" r="0.9"><animateMotion dur="1.1s" begin="5.40s;in9.end+4.90s" id="in9" path="M28.84,20.88 L42.36,39.48" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="5.40s;in9.end+4.90s" fill="freeze"/></circle><circle class="pk out" r="0.75"><animateMotion dur="1.1s" begin="7.00s;out9.end+4.90s" id="out9" path="M42.36,39.48 L28.84,20.88" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.1s" begin="7.00s;out9.end+4.90s" fill="freeze"/></circle></g></svg>
+    <div class="core"><b>Claude</b><small>skills · connectors<br>schedules</small></div>
+    <div class="node" style="--d:0.00s;left:50.0%;top:10.0%">Google Calendar</div>
+    <div class="node" style="--d:0.60s;left:73.5%;top:17.6%">Asana</div>
+    <div class="node" style="--d:1.20s;left:88.0%;top:37.6%">Basecamp</div>
+    <div class="node" style="--d:1.80s;left:88.0%;top:62.4%">Slack</div>
+    <div class="node" style="--d:2.40s;left:73.5%;top:82.4%">Zoom</div>
+    <div class="node" style="--d:3.00s;left:50.0%;top:90.0%">PowerPoint</div>
+    <div class="node" style="--d:3.60s;left:26.5%;top:82.4%">Canva</div>
+    <div class="node" style="--d:4.20s;left:12.0%;top:62.4%">Figma</div>
+    <div class="node" style="--d:4.80s;left:12.0%;top:37.6%">Docs &amp; Slides</div>
+    <div class="node" style="--d:5.40s;left:26.5%;top:17.6%">Drive &amp; Sheets</div>
+  </div>
+  <div class="orbit-legend"><span><i style="background:#ffb8a3"></i>Reads live data in</span><span><i style="background:#7f95ff"></i>Sends drafts and updates out, after approval</span></div>
         </div>
-        <div class="ts ts1" data-from="130" data-to="10">
-          <div class="ts1-top"><span>One program launch plan</span><span class="ts-num"><b class="count">130</b> min <small>was ~2 hr 10 min</small></span></div>
-          <div class="ts1-track"><i style="--a:7.7%"></i></div>
+  <div class="carousel" data-i="0">
+    <div class="car-top"><h2 class="car-h">Examples</h2><p class="car-intro">Two custom Claude artifacts built with principle vi in mind: the source of truth lives outside the chat. Both are recreated here with sample data.</p></div>
+    <div class="car-tabs" role="tablist" aria-label="Examples">
+      <button class="car-tab on" type="button" role="tab" aria-selected="true" data-i="0">CEO Operations Dashboard</button>
+      <button class="car-tab" type="button" role="tab" aria-selected="false" data-i="1">Meeting Scheduling Dashboard</button>
+    </div>
+    <div class="car-track">
+      <div class="car-slide" data-title="CEO Operations Dashboard">
+      <div class="example">
+      <div class="ex-text">
+        <h3>1. CEO Operations Dashboard</h3>
+        <dl class="ex-facets">
+          <div><dt>Need</dt><dd>One place to run the CEO office's operating rhythm: open actions and follow-ups, talking points for upcoming meetings, and who to meet during travel.</dd></div>
+          <div><dt>How it works</dt><dd>The dashboard pulls everything from Asana. Claude only lays the data out visually; Asana stays the source of truth, so any update made there shows up here on its own.</dd></div>
+          <div><dt>Result</dt><dd>Everything the CEO office tracks now lives in one clear view instead of across several tools. Custom features are built around the team's needs, like flagging overdue items and a calendar view that rolls forward on its own, dropping each week once it's past. It's built to be shared, so other members of the CEO office work from the same live view and everyone stays aligned.</dd></div>
+        </dl>
+        
+      </div>
+      <figure class="shot">
+        <span class="shot-tag">Sample data</span>
+        <div class="ops">
+          <div class="ops-hdr"><div><b>CEO Operations Dashboard</b><small>6 Weeks · Talking Points · Travel</small></div><div class="r"><b>Read-only snapshot</b><small>Exported January 12</small></div></div>
+          <div class="ops-sec">
+            <div class="ops-sec-hdr"><b>6 Weeks at a Glance</b><small>Jan 10 – Feb 20</small></div>
+            <div class="ops-week">
+              <div class="ops-grid six"><div class="c"></div><div class="dow">Sun</div><div class="dow">Mon</div><div class="dow">Tue</div><div class="dow">Wed</div><div class="dow">Thu</div><div class="dow">Fri</div><div class="dow">Sat</div><div class="wk">Jan 10</div><div class="cell past"><span class="n p">10</span></div><div class="cell past"><span class="n p">11</span></div><div class="cell today"><span class="n t">12</span><div class="note y">Heard back from the foundation about the intro?</div><div class="note y">Track a 1:1 with the new board member</div></div><div class="cell"><span class="n">13</span><div class="note pu">Review partner one-pager before Thursday</div></div><div class="cell"><span class="n">14</span><div class="note y">Re-ping conference organizers about the panel</div></div><div class="cell"><span class="n">15</span></div><div class="cell"><span class="n">16</span></div><div class="wk">Jan 17</div><div class="cell"><span class="n">17</span></div><div class="cell"><span class="n">18</span><div class="note pu">Prep remarks for the partner summit</div></div><div class="cell"><span class="n">19</span></div><div class="cell"><span class="n">20</span></div><div class="cell"><span class="n">21</span><div class="note y">Did the university send the MOU draft?</div></div><div class="cell"><span class="n">22</span></div><div class="cell"><span class="n">23</span></div><div class="wk">Jan 24</div><div class="cell"><span class="n">24</span></div><div class="cell"><span class="n">25</span></div><div class="cell"><span class="n">26</span><div class="note y">Follow up on the investor dinner intros</div></div><div class="cell"><span class="n">27</span></div><div class="cell"><span class="n">28</span></div><div class="cell"><span class="n">29</span><div class="note pu">Approve Q1 travel plan</div></div><div class="cell"><span class="n">30</span></div><div class="wk">Jan 31</div><div class="cell"><span class="n">31</span></div><div class="cell"><span class="n">1</span></div><div class="cell"><span class="n">2</span></div><div class="cell"><span class="n">3</span><div class="note y">When is the partnership announcement?</div></div><div class="cell"><span class="n">4</span></div><div class="cell"><span class="n">5</span></div><div class="cell"><span class="n">6</span></div><div class="wk">Feb 7</div><div class="cell"><span class="n">7</span></div><div class="cell"><span class="n">8</span><div class="note pu">Read board pre-reads</div></div><div class="cell"><span class="n">9</span></div><div class="cell"><span class="n">10</span></div><div class="cell"><span class="n">11</span><div class="note y">Check in with the new program lead</div></div><div class="cell"><span class="n">12</span></div><div class="cell"><span class="n">13</span></div><div class="wk">Feb 14</div><div class="cell"><span class="n">14</span></div><div class="cell"><span class="n">15</span></div><div class="cell"><span class="n">16</span><div class="note y">Re-ping the ambassador’s office after the summit</div></div><div class="cell"><span class="n">17</span></div><div class="cell"><span class="n">18</span></div><div class="cell"><span class="n">19</span></div><div class="cell"><span class="n">20</span></div></div>
+              <div class="ops-over"><div class="oh">⚠️ Overdue</div><div class="ob"><span class="tag">↳ Thu, Jan 7</span><div class="note y past">Reach back out to the former advisor about the new program</div></div></div>
+            </div>
+          </div>
+          <div class="ops-sec">
+            <div class="ops-sec-hdr"><b>Meeting Talking Points</b><small>Sorted by date</small></div>
+            <div class="ops-agendas">
+              <div class="ag"><div class="ag-h" style="background:linear-gradient(135deg,#005f4b,#00796b)"><b>Board member 1:1</b><span>Jan 14</span></div><ul><li class="done">Share the program impact summary</li><li>Ask for intros ahead of the summit</li><li>Confirm next quarter’s check-in</li></ul></div>
+              <div class="ag"><div class="ag-h" style="background:linear-gradient(135deg,#7b1fa2,#9c27b0)"><b>Partner foundation CEO</b><span class="nd">No date set</span></div><ul><li>Joint announcement timing</li><li>Who leads the next working session?</li></ul></div>
+              <div class="ag"><div class="ag-h" style="background:linear-gradient(135deg,#1565c0,#1976d2)"><b>Investor lunch</b><span>Jan 20</span></div><ul><li>Recap of the last funding round</li><li>Interest in the new program areas</li></ul></div>
+            </div>
+          </div>
+          <div class="ops-sec">
+            <div class="ops-sec-hdr"><b>In-Person Travel Meeting Tracker</b><small>P1 Must Meet · P2 If Time · P3 Nice to Have</small></div>
+            <div class="ops-travel">
+              <div class="city"><div class="ch" style="background:linear-gradient(135deg,#1565c0,#1976d2)">NYC</div><div class="cb"><span class="pl p1">P1 — Must Meet</span><div class="ps p1">Foundation CEO</div><div class="ps p1">Board chair</div><span class="pl p2">P2 — If Time</span><div class="ps p2">Museum director</div><span class="pl p3">P3 — Nice to Have</span><div class="ps p3">Journalist (health desk)</div></div></div>
+              <div class="city"><div class="ch" style="background:linear-gradient(135deg,#4527a0,#5e35b1)">London</div><div class="cb"><span class="pl p1">P1 — Must Meet</span><div class="ps p1">Science funder lead</div><div class="ps p1">Board member</div><span class="pl p2">P2 — If Time</span><div class="ps p2">University vice-chancellor</div><div class="ps p2">AI research lead</div></div></div>
+              <div class="city"><div class="ch" style="background:linear-gradient(135deg,#00695c,#00897b)">Bay Area</div><div class="cb"><span class="pl p1">P1 — Must Meet</span><div class="ps p1">Tech company CFO</div><span class="pl p2">P2 — If Time</span><div class="ps p2">Venture investor</div><span class="pl p3">P3 — Nice to Have</span><div class="ps p3">Startup founder</div></div></div>
+              <div class="city"><div class="ch" style="background:linear-gradient(135deg,#1a237e,#283593)">Singapore</div><div class="cb"><span class="pl p1">P1 — Must Meet</span><div class="ps p1">Sovereign fund lead</div><span class="pl p2">P2 — If Time</span><div class="ps p2">Health ministry advisor</div></div></div>
+            </div>
+          </div>
         </div>
+      </figure>
+    </div>
+
+      </div>
+      <div class="car-slide" data-title="Meeting Scheduling Dashboard">
+      <div class="example">
+      <div class="ex-text">
+        <h3>2. Meeting Scheduling Dashboard</h3>
+        <dl class="ex-facets">
+          <div><dt>Need</dt><dd>One list of every meeting still waiting to be scheduled, and a clear view of how much free time the CEO has each month, so time is allocated on purpose and trade-off conversations start from real supply and demand.</dd></div>
+          <div><dt>How it works</dt><dd>Free hours for each month are calculated from the CEO's calendar, and outstanding meetings are pulled from a shared Google Sheet. Claude only lays the data out visually; the calendar and the sheet stay the source of truth.</dd></div>
+          <div><dt>Result</dt><dd>Scheduling becomes a deliberate conversation instead of a scramble. The CEO office can see what fits each month, flag what's high priority and decide together what to move.</dd></div>
+        </dl>
+      </div>
+      <figure class="shot">
+        <span class="shot-tag">Sample data</span>
+        <div class="sch">
+          <h4>Meeting Scheduling Dashboard</h4>
+          <div class="sch-btns"><span>Refresh all months from calendar</span><span>Reload meetings from sheet</span><em>Loaded from the sheet 9:02 AM</em></div>
+          <div class="sch-months">
+            <div class="mo hot"><b>January</b><span class="hot-tag">High demand</span><div class="big">6 <small>hours free</small></div><p>Of these 6 hours, 5 are blocked as focus time. More meetings are waiting than there is time: decide what to move, or give up some focus time.</p><div class="pb"><i style="width:21%"></i></div><small>1¼ hours placed of 6 hours</small></div>
+            <div class="mo"><b>February</b><div class="big">11 <small>hours free</small></div><p>Of these 11 hours, 4 are blocked as focus time. Decide whether to give some up to fit in more meetings.</p><div class="pb"><i style="width:5%"></i></div><small>½ hour placed of 11 hours</small></div>
+            <div class="mo"><b>March</b><div class="big">8 <small>hours free</small></div><p>Of these 8 hours, 3 are blocked as focus time. Decide whether to give some up to fit in more meetings.</p><div class="pb"><i style="width:0"></i></div><small>0 hours placed of 8 hours</small></div>
+          </div>
+          <h5>Outstanding meetings (4)</h5>
+          <div class="sch-scroll"><table class="sch-tbl">
+            <tr><th>#</th><th>Status</th><th></th><th>Contact</th><th>Context</th><th>Length</th><th>Allocation</th><th>CEO notes</th></tr>
+            <tr class="hi"><td>1</td><td><span class="st red">Haven't started</span></td><td><span class="hp on">Hi pri</span></td><td><b>Partner foundation — program lead</b></td><td>Intro to the new global program; email is out</td><td>30 min</td><td><span class="alloc">January</span></td><td class="ceo">Make time before the summit</td></tr>
+            <tr><td>2</td><td><span class="st lb">Holding (me)</span></td><td><span class="hp">Hi pri</span></td><td><b>University research partner</b></td><td>After the quiet week in January</td><td>30 min</td><td><span class="alloc">February</span></td><td class="ceo"></td></tr>
+            <tr><td>3</td><td><span class="st bl">Holding (other)</span></td><td><span class="hp">Hi pri</span></td><td><b>Industry advisor</b></td><td>Could the program team take this instead?</td><td>30 min</td><td><span class="alloc none">Unassigned</span></td><td class="ceo">Fine to delegate</td></tr>
+            <tr><td>4</td><td><span class="st ye">Offered options</span></td><td><span class="hp">Hi pri</span></td><td><b>Board member 1:1</b></td><td>Monthly check-in</td><td>45 min</td><td><span class="alloc">January</span></td><td class="ceo">Keep this monthly</td></tr>
+          </table></div>
+        </div>
+      </figure>
+    </div>
+  
       </div>
     </div>
   </div>
 </div></section>
 
-<footer class="tab" data-tab="contact"><div class="wrap">
-  <div class="label">05 — Contact</div>
-  <h2 style="margin-top:24px;margin-bottom:0">Let's <em>talk</em>.</h2>
-  <dl class="contacts">
-    <div><dt>Email</dt><dd><a href="mailto:tatiiianahernandez@gmail.com">tatiiianahernandez@gmail.com</a></dd></div>
-    <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/tatiana27/" target="_blank" rel="noopener">linkedin.com/in/tatiana27</a></dd></div>
-    <div><dt>Location</dt><dd>New York, NY</dd></div>
-  </dl>
+<section class="tab impact" id="impact" data-tab="impact"><div class="wrap">
+  <div class="head">
+    <div>
+      <h2><em>Impact</em> on executive operations</h2>
+      <p>Since bringing AI tools into the CEO office, here's what changed.</p>
+    </div>
+  </div>
+  <div class="imp-bento2">
+    <div class="ib2 ib2-vis"><h3>Visibility and alignment</h3><ul>
+        <li>Trade-off conversations about the CEO's time start from real supply and demand, not guesses</li>
+        <li>Focus and reading time are protected by design, and giving any up for calls is a deliberate choice</li>
+        <li>Everything the CEO office tracks lives in one live view, so the whole team stays aligned</li>
+      </ul></div>
+    <div class="ib2 ib2-qual"><h3>Quality and consistency</h3><ul>
+        <li>The CEO's preferences are applied every time, because they're written into the skills, not kept in one person's memory</li>
+        <li>Gaps get flagged, not guessed: if something is missing, Claude says so</li>
+        <li>The process is written down and teachable, so it's covered when someone is out</li>
+      </ul></div>
+    <div class="ib2 ib2-hl"><span class="ib2-k ib2-k-lg">Time savings add up</span><span class="ib2-big">~8¼ hrs</span><p>saved in a single busy week of 17+ meeting requests and two program launches, time that goes back to the CEO's priorities</p></div>
+    <div class="ib2 ib2-m"><div class="ib2-stat"><span class="ib2-big">15 min</span><p>back on every meeting request</p></div><div class="ts ts1" data-from="20" data-to="5">
+          <div class="ts1-top"><span>One meeting request</span><span class="ts-num"><b class="count">20</b> min <small>was ~20 min</small></span></div>
+          <div class="ts1-track"><i style="--a:25%"></i></div>
+          
+        </div></div>
+    <div class="ib2 ib2-l"><div class="ib2-stat"><span class="ib2-big">~2 hrs</span><p>back on every program launch plan</p></div><div class="ts ts1" data-from="130" data-to="10">
+          <div class="ts1-top"><span>One program launch plan</span><span class="ts-num"><b class="count">130</b> min <small>was ~2 hr 10 min</small></span></div>
+          <div class="ts1-track"><i style="--a:7.7%"></i></div>
+        </div></div>
+    <div class="ib2 ib2-fast"><p class="ib2-quote">A faster CEO office unblocks the rest of the organization.</p></div>
+  </div>
+</div>
+</div></section>
+
+<footer class="tab" id="contact" data-tab="contact"><div class="wrap ct-grid">
+  <div class="ct-left">
+    <h2>Let's <em>talk</em>.</h2>
+  </div>
+  <div class="ct-tiles">
+    <a class="ct-tile" href="mailto:tatiiianahernandez@gmail.com"><span>Email</span><b>tatiiianahernandez@gmail.com</b></a>
+    <a class="ct-tile" href="https://www.linkedin.com/in/tatiana27/" target="_blank" rel="noopener"><span>LinkedIn</span><b>linkedin.com/in/tatiana27</b></a>
+    <div class="ct-tile"><span>Location</span><b>New York, NY</b></div>
+  </div>
   <div class="fine">© 2026 Tatiana Hernandez</div>
 </div></footer>
 
 <script>
 (function(){
   var order=["overview","approach","work","method","impact","contact"];
-  var names={overview:"Overview",approach:"Approach",method:"Artifact architecture",work:"Claude skills built",impact:"Impact",contact:"Contact"};
-  // add a "next" link at the end of each tab's last block
-  order.forEach(function(id,i){
-    if(i===order.length-1) return;
-    var blocks=document.querySelectorAll('[data-tab="'+id+'"]');
-    var last=blocks[blocks.length-1].querySelector(".wrap");
-    var a=document.createElement("a");
-    a.className="next"; a.href="#"+order[i+1];
-    a.textContent="Next: "+names[order[i+1]]+" \u2192";
-    last.appendChild(a);
-  });
-  function show(){
-    var id=(location.hash||"#overview").slice(1);
-    if(order.indexOf(id)<0) id="overview";
-    document.querySelectorAll(".tab").forEach(function(el){
-      el.classList.toggle("on",el.getAttribute("data-tab")===id);
-    });
-    document.querySelectorAll("[data-go]").forEach(function(a){
-      a.classList.toggle("active",a.getAttribute("data-go")===id);
-    });
-    window.scrollTo(0,0);
+  // one continuous page: highlight the current section in the table of contents
+  function setActive(id){
+    document.querySelectorAll("[data-go]").forEach(function(a){ a.classList.toggle("active",a.getAttribute("data-go")===id); });
+    var mc=document.querySelector(".mtoc-cur"), ma=document.querySelector('.mtoc-menu a[data-go="'+id+'"]'); if(mc&&ma) mc.textContent=ma.textContent;
+    var t=document.querySelector(".toc"), sec=document.getElementById(id);
+    if(t&&sec){ var over=t.getBoundingClientRect().left>=sec.getBoundingClientRect().left; t.classList.toggle("dark",(id==="method"||id==="contact")&&over); }
   }
+  function pickActive(){
+    var line=window.innerHeight*0.3, cur="overview";
+    order.forEach(function(id){ var el=document.getElementById(id); if(el && el.getBoundingClientRect().top<=line) cur=id; });
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4) cur="contact";
+    setActive(cur);
+  }
+  window.addEventListener("scroll",pickActive,{passive:true}); window.addEventListener("resize",pickActive); pickActive();
   function runBars(){
-    document.querySelectorAll(".tab.on .ts").forEach(function(el){
+    document.querySelectorAll(".ts").forEach(function(el){
       if(el.dataset.done) return;
       var io=new IntersectionObserver(function(es){
         es.forEach(function(e){
@@ -1119,8 +1538,8 @@
       setTimeout(function(){ requestAnimationFrame(f); },300);
     });
   }
-  window.addEventListener("hashchange",function(){ if((location.hash||"#overview")==="#overview") countUp(); });
-  countUp();
+  var tilesEl=document.querySelector(".ov-tiles");
+  if(tilesEl){ var ovIO=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) countUp(); }); },{threshold:.5}); ovIO.observe(tilesEl); }
   // skill cards: play a Claude chat on hover / tap / focus
   document.querySelectorAll(".sk").forEach(function(card){
     var box=card.querySelector(".msgs"); if(!box) return;
@@ -1167,10 +1586,42 @@
     if(pb) pb.addEventListener("click",function(e){ e.stopPropagation(); play(); });
     card.addEventListener("click",function(){ if(!window.matchMedia("(hover: hover)").matches){ card.classList.contains("play")?reset():play(); } });
   });
-  window.addEventListener("hashchange",function(){ setTimeout(runBars,50); });
-  window.addEventListener("hashchange",show);
-  show();
-  setTimeout(runBars,50);
+  runBars();
+  // mobile sections menu
+  (function(){ var btn=document.querySelector(".mtoc-btn"), menu=document.getElementById("mtocMenu"); if(!btn) return;
+    function close(){ menu.hidden=true; btn.setAttribute("aria-expanded","false"); }
+    btn.addEventListener("click",function(e){ e.stopPropagation(); var open=menu.hidden; menu.hidden=!open; btn.setAttribute("aria-expanded",open?"true":"false"); });
+    menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click",close); });
+    document.addEventListener("click",function(e){ if(!e.target.closest(".mtoc")) close(); });
+  })();
+  // glows that sit across section edges
+  function placeGlows(){
+    var g=document.querySelector(".page-glow"); if(!g) return; g.innerHTML="";
+    var ids=["overview","approach","work","method","impact"], cols=[["#ffcfbd","#cdd5ff"],["#cdd5ff","#ffcfbd"]];
+    ids.forEach(function(id,i){
+      var el=document.getElementById(id); if(!el) return;
+      var y=el.offsetTop+el.offsetHeight, left=i%2===0, c=cols[i%2];
+      var a=document.createElement("i"); a.style.cssText="width:560px;height:440px;top:"+(y-260)+"px;"+(left?"left:-140px":"right:-140px")+";background:"+c[0];
+      var b=document.createElement("i"); b.style.cssText="width:440px;height:360px;top:"+(y-120)+"px;"+(left?"left:220px":"right:240px")+";background:"+c[1]+";opacity:.6";
+      g.appendChild(a); g.appendChild(b);
+    });
+    var im=document.getElementById("impact");
+    if(im){ var c=document.createElement("i"); c.style.cssText="width:620px;height:460px;top:"+(im.offsetTop+120)+"px;right:-100px;background:#cdd5ff;opacity:.7";
+      var d=document.createElement("i"); d.style.cssText="width:520px;height:480px;top:"+(im.offsetTop+im.offsetHeight*0.25)+"px;left:-180px;background:#cdd5ff;opacity:.35"; g.appendChild(c); g.appendChild(d); }
+  }
+  window.addEventListener("load",placeGlows); window.addEventListener("resize",placeGlows); placeGlows();
+  document.querySelectorAll(".car-btns button,.car-dots button").forEach(function(b){ b.addEventListener("click",function(){ setTimeout(placeGlows,500); }); });
+  // examples: tabs
+  document.querySelectorAll(".carousel").forEach(function(c){
+    var tr=c.querySelector(".car-track"), sl=[].slice.call(c.querySelectorAll(".car-slide")),
+        tabs=[].slice.call(c.querySelectorAll(".car-tab")), cur=0;
+    function fit(){ tr.style.height=sl[cur].offsetHeight+"px"; }
+    function set(i){ cur=i; tabs.forEach(function(t,j){ t.classList.toggle("on",j===i); t.setAttribute("aria-selected",j===i?"true":"false"); }); fit(); setTimeout(placeGlows,450); }
+    function go(i){ tr.scrollTo({left:sl[i].offsetLeft-tr.offsetLeft,behavior:"smooth"}); set(i); }
+    tabs.forEach(function(t,j){ t.addEventListener("click",function(){ go(j); }); });
+    var tm; tr.addEventListener("scroll",function(){ clearTimeout(tm); tm=setTimeout(function(){ var i=Math.round(tr.scrollLeft/tr.clientWidth); if(i!==cur) set(i); },80); });
+    window.addEventListener("resize",fit); window.addEventListener("load",fit); set(0);
+  });
 })();
 </script>
 </body>
