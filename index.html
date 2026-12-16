@@ -1098,7 +1098,6 @@
   .ib2-hl .ib2-k-lg{color:var(--ink)!important}.ib2-hl .ib2-big{color:var(--accent)!important}.ib2-hl p{color:var(--soft)!important}
   .ib2.ib2-m{background:var(--blue)!important;border-color:var(--blue)!important}
   .ib2.ib2-l{background:var(--accent)!important;border-color:var(--accent)!important}
-  footer.tab .ct-left h2 em{font-family:Caveat,cursive;font-style:normal;font-weight:600;font-size:1.3em;letter-spacing:0;display:inline-block;transform:rotate(-3deg);margin-left:4px;color:#ffb8a3}
 
   /* ===== performance: cheaper glows, no backdrop blur ===== */
   .page-glow i,.ov-glow,section.tab::before,section.tab::after,footer.tab::before,footer.tab::after{filter:none!important;-webkit-mask-image:radial-gradient(closest-side,#000 0%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.15) 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 0%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.15) 70%,transparent 100%);transform:scale(1.35);transform-origin:center}
@@ -1106,6 +1105,36 @@
   .tile{background:rgba(255,255,255,.72)!important}
   .paused,.paused *{animation-play-state:paused!important}
   .page-glow i,.ov-glow,section.tab::before,section.tab::after,footer.tab::before,footer.tab::after{-webkit-mask-image:radial-gradient(closest-side,#000 0%,rgba(0,0,0,.85) 30%,rgba(0,0,0,.4) 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 0%,rgba(0,0,0,.85) 30%,rgba(0,0,0,.4) 62%,transparent 100%)}
+  .sk h3{color:#fff!important}
+  .sk .sk-what{color:#ffb8a3!important}
+  /* time tiles unfilled */
+  .ib2.ib2-m,.ib2.ib2-l{background:rgba(255,255,255,.75)!important;border-color:var(--line)!important;color:var(--ink)!important}
+  .ib2-m .ib2-big{color:var(--blue)!important}.ib2-l .ib2-big{color:var(--accent)!important}
+  .ib2-m .ib2-stat p,.ib2-l .ib2-stat p{color:var(--soft)!important}
+  .ib2-m .ts1-top .ts-num,.ib2-m .ts1-top .count,.ib2-l .ts1-top .ts-num,.ib2-l .ts1-top .count{color:var(--ink)!important}
+  .ib2-m .ts1-top small,.ib2-l .ts1-top small{color:var(--muted)!important}
+  .ib2-m .ts1-track,.ib2-l .ts1-track{border-color:var(--line)!important}
+  .ib2-m .ts1.go .ts1-track i,.ib2-l .ts1.go .ts1-track i{animation-name:tsLoop!important}
+  /* impact: two accent tiles */
+  .ib2.ib2-hl{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+  .ib2-hl .ib2-k-lg,.ib2-hl .ib2-big{color:#fff!important}.ib2-hl p{color:rgba(255,255,255,.92)!important}
+  .ib2.ib2-fast{background:var(--blue)!important;border-color:var(--blue)!important}
+  .ib2.ib2-fast p.ib2-quote{color:#fff!important}
+  /* impact: color only on the two accent tiles */
+  .ib2-vis h3,.ib2-qual h3{color:var(--ink)!important}
+  .ib2-m .ib2-big,.ib2-l .ib2-big{color:var(--ink)!important}
+  .ib2-m .ts1.go .ts1-track i,.ib2-l .ts1.go .ts1-track i{animation-name:tsLoopInk!important}
+  @keyframes tsLoopInk{0%,10%{width:100%;background:#d9d4c9;animation-timing-function:cubic-bezier(.5,0,.3,1)}50%{width:var(--a);background:#1e1e1e}88%{width:var(--a);background:#1e1e1e;animation-timing-function:ease-in-out}100%{width:100%;background:#d9d4c9}}
+  /* colored outlines + colored bars */
+  .ib2.ib2-vis{border:1.5px solid var(--accent)!important}
+  .ib2.ib2-qual{border:1.5px solid var(--blue)!important}
+  .ib2.ib2-m{border:1.5px solid var(--blue)!important}
+  .ib2.ib2-l{border:1.5px solid var(--accent)!important}
+  .ib2-m .ts1.go .ts1-track i{animation-name:tsLoopBlue!important}
+  .ib2-l .ts1.go .ts1-track i{animation-name:tsLoop!important}
+  @keyframes tsLoopBlue{0%,10%{width:100%;background:#d3dafc;animation-timing-function:cubic-bezier(.5,0,.3,1)}50%{width:var(--a);background:#1a35d6}88%{width:var(--a);background:#1a35d6;animation-timing-function:ease-in-out}100%{width:100%;background:#d3dafc}}
+  @media (min-width:981px){.imp-bento2{grid-template-areas:"vis vis qual qual" "hl fast m m" "hl fast l l"!important}}
+  footer.tab .ct-left h2 em{color:#fff!important}
 </style>
 </head>
 <body>
