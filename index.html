@@ -5,31 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tatiana Hernandez · AI-Native Executive Operations</title>
 <meta name="description" content="Case studies of AI systems built to run a CEO office: scheduling, calendar operations, program launches and executive workflows.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css">
 <style>
   :root{
-    --bg:#f5f1ea; --paper:#fcfaf7; --ink:#1c1916; --soft:#47423c; --muted:#7d756b;
-    --line:#d8cfc2; --accent:#b0532c; --accent-soft:#f1ddd0; --todo:#f6e2b4;
-    --dark:#1c1916; --dark-2:#2a2622; --on-dark:#f3eee6; --on-dark-soft:#b9b0a4;
+    --bg:#fbf5e6; --paper:#fffaf0; --ink:#1e1e1e; --soft:#3f3d39; --muted:#7a7468;
+    --line:#e5dbc5; --accent:#e3563b; --accent-soft:#fbe0d6; --todo:#f6e2b4; --blue:#1a35d6;
+    --dark:#1e1e1e; --dark-2:#2c2b29; --on-dark:#ffffff; --on-dark-soft:rgba(255,255,255,.8);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.75 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Figtree",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .2s}
   a:hover{border-color:var(--accent)}
   .wrap{max-width:1040px;margin:0 auto;padding:0 32px}
-  h1,h2,h3{font-family:"DM Sans",system-ui,sans-serif;font-weight:300;line-height:1.1;margin:0;letter-spacing:-.035em}
-  h3{font-weight:400;letter-spacing:-.02em}
+  h1,h2,h3{font-family:"Inter",system-ui,sans-serif;font-weight:500;line-height:1.12;margin:0;letter-spacing:-.03em}
+  h3{font-weight:500;letter-spacing:-.02em}
   em{font-style:normal;color:var(--accent)}
-  .label{font:400 11px/1 "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .label{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   .todo{background:var(--todo);padding:1px 6px;border-radius:2px;color:var(--soft)}
 
   /* nav */
-  nav{position:sticky;top:0;z-index:5;background:rgba(246,243,238,.85);backdrop-filter:blur(10px)}
+  nav{position:sticky;top:0;z-index:5;background:rgba(251,245,230,.88);backdrop-filter:blur(10px)}
   nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
-  nav .name{font-family:"DM Sans",system-ui,sans-serif;font-size:17px;font-weight:400;letter-spacing:-.01em}
+  nav .name{font-family:"Inter",system-ui,sans-serif;font-size:17px;font-weight:400;letter-spacing:-.01em}
   nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0}
   nav a{border:0;font-size:14px;color:var(--soft)} nav a:hover{color:var(--ink)}
 
@@ -40,7 +44,7 @@
   .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:96px;border-top:1px solid var(--line)}
   .stat{padding:28px 24px 0 0}
   .stat + .stat{padding-left:24px;border-left:1px solid var(--line)}
-  .stat .num{font-family:"DM Sans",system-ui,sans-serif;font-weight:200;letter-spacing:-.04em;font-size:46px;line-height:1;display:block;margin-bottom:12px}
+  .stat .num{font-family:"Inter",system-ui,sans-serif;font-weight:300;letter-spacing:-.04em;font-size:46px;line-height:1;display:block;margin-bottom:12px}
   .stat span{font-size:14px;color:var(--soft);display:block;max-width:190px;line-height:1.5}
 
   /* sections */
@@ -62,13 +66,13 @@
   .orbit .ring{position:absolute;inset:12%;border:1px solid var(--line);border-radius:50%}
   .orbit .ring.two{inset:30%;border-style:dashed}
   .orbit .core{position:absolute;inset:38%;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-  .orbit .core b{font-family:"DM Sans",system-ui,sans-serif;font-weight:300;letter-spacing:-.02em;font-size:28px;line-height:1}
-  .orbit .core small{font:400 9px/1.4 "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-top:8px}
+  .orbit .core b{font-family:"Inter",system-ui,sans-serif;font-weight:300;letter-spacing:-.02em;font-size:28px;line-height:1}
+  .orbit .core small{font:400 9px/1.4 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-top:8px}
   .node{position:absolute;transform:translate(-50%,-50%);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:14px;white-space:nowrap;color:var(--soft)}
 
   /* cases */
   .case{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:56px 0;border-top:1px solid var(--line)}
-  .case .idx{font-family:"DM Sans",system-ui,sans-serif;font-weight:200;letter-spacing:-.04em;font-size:64px;line-height:1;color:var(--accent);opacity:.75}
+  .case .idx{font-family:"Inter",system-ui,sans-serif;font-weight:300;letter-spacing:-.04em;font-size:64px;line-height:1;color:var(--accent);opacity:.75}
   .case .idx + .label{display:block;margin-top:18px;line-height:1.6}
   .case h3{font-size:clamp(32px,4vw,42px);margin-bottom:28px}
   .facets{display:grid;grid-template-columns:repeat(2,1fr);gap:32px 48px}
@@ -81,29 +85,136 @@
 
   /* skill */
   .skill{background:var(--paper)}
-  pre{margin:0 0 0 260px;padding:40px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font:300 13.5px/1.9 "DM Mono",monospace;color:var(--soft);overflow:auto;white-space:pre-wrap}
+  pre{margin:0 0 0 260px;padding:40px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font:300 13.5px/1.9 Inter,system-ui,sans-serif;color:var(--soft);overflow:auto;white-space:pre-wrap}
   pre .c{color:var(--accent)}
   pre .h{color:var(--ink)}
 
   /* quote */
   .quote{text-align:center;padding:140px 0}
-  blockquote{margin:0 auto;max-width:780px;font-family:"DM Sans",system-ui,sans-serif;font-weight:300;font-style:italic;letter-spacing:-.02em;font-size:clamp(26px,3.6vw,36px);line-height:1.35}
-  blockquote cite{display:block;margin-top:28px;font:400 11px/1 "DM Mono",monospace;font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  blockquote{margin:0 auto;max-width:780px;font-family:"Inter",system-ui,sans-serif;font-weight:300;font-style:italic;letter-spacing:-.02em;font-size:clamp(26px,3.6vw,36px);line-height:1.35}
+  blockquote cite{display:block;margin-top:28px;font:400 11px/1 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 
   /* footer */
   footer{padding:120px 0 100px;border-top:1px solid var(--line)}
   footer h2{font-size:clamp(44px,7vw,80px)}
   footer p{color:var(--soft);max-width:520px;margin:28px 0 40px}
   .links{display:flex;gap:40px;flex-wrap:wrap;font-size:16px}
-  .fine{margin-top:100px;font:400 11px/1 "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .fine{margin-top:100px;font:400 11px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
   .chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
   .chips li{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;font-size:15px;color:var(--soft)}
-  .chips li span{color:var(--accent);margin-right:8px;font:400 12px "DM Mono",monospace}
+  .chips li span{color:var(--accent);margin-right:8px;font:400 12px Inter,system-ui,sans-serif}
 
   .stats{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:6px;padding:36px 8px 36px 32px;box-shadow:0 18px 40px -24px rgba(28,25,22,.28)}
   .stat{padding-top:0}
   @media (max-width:820px){.stats{padding:28px 22px}}
+
+  /* tabs */
+  .tab{display:none}
+  .tab.on{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  section.tab,footer.tab{min-height:calc(100vh - 72px);border-top:0}
+  nav{border-bottom:1px solid var(--line)}
+  nav ul.tabs a{display:block;padding:24px 0 22px;border-bottom:2px solid transparent}
+  nav ul.tabs a.active{color:var(--ink);border-bottom-color:var(--accent)}
+  .next{display:inline-block;margin-top:64px;font:400 12px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:6px;cursor:pointer}
+  .system .next,footer .next{color:#ffb8a3;border-color:#ffb8a3}
+
+  /* method */
+  .method-points{list-style:none;margin:72px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .method-points li{border-top:1px solid rgba(243,238,230,.2);padding-top:22px}
+  .method-points h3{font-size:22px;margin-bottom:8px}
+  .method-points p{margin:0;color:var(--on-dark-soft);font-size:16px}
+
+  /* sample-data mockups */
+  .mock{margin:40px 0 0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 20px 40px -28px rgba(28,25,22,.35);max-width:640px}
+  .mock-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--paper);font:500 13px "Inter",sans-serif;color:var(--soft)}
+  .mock-tag{font-size:11px;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px}
+  .mock-body{padding:20px 22px;font-size:15px;color:var(--ink)}
+  .mock-body p{margin:0 0 12px}
+  .mock-body.email ul{margin:0 0 12px;padding-left:22px}
+  .mock-body table{width:100%;border-collapse:collapse;font-size:14.5px}
+  .mock-body td,.mock-body th{text-align:left;padding:9px 10px 9px 0;border-top:1px solid var(--line);vertical-align:top}
+  .mock-body th{font:600 12px "Inter",sans-serif;color:var(--muted);border-top:0}
+  .mock-lead{font-weight:500}
+  .mock-ask{margin:16px 0 0 !important;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{background:var(--ink);color:#fff;border-radius:6px;padding:5px 14px;font-size:13px}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  @media (max-width:820px){.method-points{grid-template-columns:1fr;gap:24px}}
+
+  .ex-break{margin-top:120px;padding-top:56px;border-top:2px solid #ffb8a3}
+  .ex-break h2{font-size:clamp(36px,5vw,54px);color:var(--on-dark)}
+  .ex-break p{color:var(--on-dark-soft);margin:14px 0 0;max-width:560px}
+  /* method examples */
+  .examples{margin-top:64px;display:flex;flex-direction:column;gap:88px}
+  .example{display:flex;flex-direction:column;gap:28px}
+  .ex-text{max-width:640px}
+  .ex-text h3{font-size:30px;margin-bottom:12px}
+  .ex-text p{color:var(--on-dark-soft);margin:0 0 22px}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+  .flow .src{border:1px solid rgba(243,238,230,.25);border-radius:999px;padding:6px 14px;color:var(--on-dark)}
+  .flow .src.out{background:var(--accent);border-color:var(--accent);color:#fff}
+  .flow .arrow,.flow .plus{color:#ffb8a3}
+  .shot{position:relative;margin:0;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:12px;line-height:1.45;color:#1a1a2e}
+  .shot-tag{position:absolute;top:12px;right:12px;z-index:3;font:600 11px "Inter",sans-serif;background:#fff;color:var(--accent);padding:4px 10px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .shot small{font-size:inherit}
+  /* ops replica */
+  .ops{background:#f0f2f5;padding:14px;display:flex;flex-direction:column;gap:14px}
+  .ops-hdr{background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:10px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;color:#fff}
+  .ops-hdr b{display:block;font-size:16px}.ops-hdr small{display:block;font-size:11px;color:rgba(255,255,255,.55);margin-top:2px}
+  .ops-hdr .r{text-align:right;margin-right:100px}.ops-hdr .r b{font-size:11px;color:rgba(255,255,255,.7)}
+  .ops-sec{background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden}
+  .ops-sec-hdr{background:linear-gradient(135deg,#1a1a2e,#16213e);padding:10px 14px;color:#fff}
+  .ops-sec-hdr b{font-size:13px;margin-right:8px}.ops-sec-hdr small{font-size:11px;color:rgba(255,255,255,.5)}
+  .ops-week{display:flex;background:#e2e8f0;gap:1px;overflow-x:auto}
+  .ops-grid{flex:1;display:grid;grid-template-columns:44px repeat(7,minmax(88px,1fr));gap:1px;min-width:660px}
+  .ops-grid .c,.ops-grid .dow,.ops-grid .wk{background:#f8fafc}
+  .ops-grid .dow{text-align:center;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#64748b;padding:5px 0}
+  .ops-grid .wk{font-size:9px;font-weight:700;color:#94a3b8;text-transform:uppercase;text-align:center;padding-top:8px}
+  .cell{background:#fff;min-height:110px;padding:5px;display:flex;flex-direction:column;gap:4px}
+  .cell.past{background:#f8fafc}.cell.today{background:#eff6ff;outline:2px solid #3b82f6;outline-offset:-2px}
+  .n{font-size:10.5px;font-weight:600;color:#94a3b8;width:19px;height:19px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+  .n.p{color:#d1d5db}.n.t{background:#1a1a2e;color:#fff}
+  .note{border-radius:4px;padding:5px 7px;font-size:10.5px;line-height:1.45}
+  .note.y{background:#fefce8;border-left:3px solid #eab308;color:#713f12}
+  .note.pu{background:#faf5ff;border-left:3px solid #a855f7;color:#581c87}
+  .note.past{opacity:.7;border-left-color:#ef4444}
+  .ops-over{width:150px;min-width:150px;display:flex;flex-direction:column;gap:1px}
+  .ops-over .oh{background:linear-gradient(135deg,#7f1d1d,#b91c1c);color:#fff;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;text-align:center;padding:5px}
+  .ops-over .ob{background:#fff5f5;flex:1;padding:7px;display:flex;flex-direction:column;gap:3px}
+  .ops-over .tag{font-size:9px;font-weight:700;color:#b91c1c;text-transform:uppercase}
+  .ops-tracker{display:grid;grid-template-columns:84px repeat(3,1fr)}
+  .ops-tracker .c,.ops-tracker .mh{background:#f8fafc;border-bottom:2px solid #e2e8f0;border-right:1px solid #e2e8f0}
+  .ops-tracker .mh{text-align:center;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:#64748b;padding:7px}
+  .ops-tracker .mh.this{background:#fff1f2;color:#be123c;font-weight:700}
+  .ops-tracker .rl{display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;text-transform:uppercase;border-right:2px solid;border-bottom:1px solid #e2e8f0;text-align:center}
+  .ops-tracker .rl.tr{background:#fefce8;color:#854d0e;border-right-color:#fcd34d}
+  .ops-tracker .rl.ac{background:#faf5ff;color:#6b21a8;border-right-color:#d8b4fe}
+  .ops-tracker .tc{min-height:64px;padding:6px;border-right:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;background:#fff}
+  .ops-tracker .tc.this{background:#fffdf0}
+  /* scheduling replica */
+  .sch{background:#f6f6f6;padding:22px 22px 18px}
+  .sch h4{margin:0 0 10px;font-size:20px;font-weight:700;color:#111;font-family:inherit;letter-spacing:-.01em}
+  .sch-btns{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+  .sch-btns span{background:#eef2ff;border:1px solid #dbe2fe;color:#1d4ed8;font-weight:600;padding:6px 12px;border-radius:8px}
+  .shot .sch-btns em{font-style:normal;color:#6b7280}
+  .sch-months{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+  .mo{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px}
+  .mo b{font-size:14px}
+  .mo .big{font-size:28px;font-weight:700;margin:4px 0 8px}.mo .big small{font-size:13px;font-weight:400;color:#6b7280;margin-left:6px}
+  .mo p{background:#fefbec;color:#92400e;border-radius:6px;padding:8px 10px;margin:0 0 10px;font-size:11.5px}
+  .pb{height:6px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-bottom:6px}.pb i{display:block;height:100%;background:#1d4ed8}
+  .mo>small{color:#6b7280}
+  .sch h5{margin:0 0 8px;font-size:15px;font-weight:600;color:#111}
+  .sch-tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;font-size:12px}
+  .sch-tbl th{text-align:left;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;font-weight:600;padding:9px 10px;border-bottom:1px solid #e5e7eb}
+  .sch-tbl td{padding:10px;border-bottom:1px solid #f0f0f0;vertical-align:top;color:#111}
+  .sch-tbl tr.hi td{background:#fdf2f2}.sch-tbl tr.hi td:first-child{box-shadow:inset 2px 0 0 #f87171}
+  .st{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:600;font-size:11.5px;white-space:nowrap}
+  .st.red{background:#fde2e2;color:#b91c1c}.st.lb{background:#e0f2fe;color:#1d4ed8}.st.bl{background:#c7d7fe;color:#1e3a8a}.st.ye{background:#fef3c7;color:#92400e}
+  .hp{display:inline-block;border:1px solid #d1d5db;color:#6b7280;border-radius:999px;padding:2px 9px;font-weight:600;font-size:11px;white-space:nowrap}
+  .hp.on{border-color:#ef4444;color:#dc2626}
+  @media (max-width:820px){.sch-months{grid-template-columns:1fr}.sch-tbl th:nth-child(5),.sch-tbl td:nth-child(5){display:none}.ops-hdr .r{display:none}.ops-tracker{grid-template-columns:70px repeat(3,minmax(110px,1fr));overflow-x:auto}}
 
   /* contrast layer */
   .head .label{color:var(--accent)}
@@ -114,15 +225,15 @@
 
   .system{background:var(--dark);color:var(--on-dark)}
   .system .head p{color:var(--on-dark-soft)}
-  .system .head .label{color:#e08a62}
-  .system em{color:#e08a62}
+  .system .head .label{color:#5670ff}
+  .system em{color:#ffb8a3}
   .orbit .ring{border-color:rgba(243,238,230,.18)}
   .orbit .core{background:var(--accent);color:#fff;box-shadow:0 0 0 14px rgba(176,83,44,.18)}
   .orbit .core small{opacity:.8}
   .node{background:var(--dark-2);border-color:rgba(243,238,230,.16);color:var(--on-dark)}
 
   pre{background:var(--dark);border-color:var(--dark);color:var(--on-dark-soft)}
-  pre .c{color:#e08a62}
+  pre .c{color:#ffb8a3}
   pre .h{color:var(--on-dark)}
 
   .quote{background:var(--accent-soft)}
@@ -130,15 +241,16 @@
 
   footer{background:var(--dark);color:var(--on-dark);border-top:0}
   footer p{color:var(--on-dark-soft)}
-  footer .label{color:#e08a62}
-  footer em{color:#e08a62}
+  footer .label{color:#ffb8a3}
+  footer em{color:#ffb8a3}
   footer a{border-color:rgba(243,238,230,.3)}
   footer .todo{color:var(--ink)}
   .fine{color:var(--on-dark-soft)}
 
   @media (max-width:820px){
     .wrap{padding:0 22px}
-    nav ul{display:none}
+    nav .name{display:none}
+    nav ul.tabs{gap:22px;overflow-x:auto;width:100%;white-space:nowrap}
     header{padding:72px 0 64px}
     .stats{grid-template-columns:repeat(2,1fr);gap:32px 0}
     .stat:nth-child(3){padding-left:0;border-left:0}
@@ -150,21 +262,151 @@
     .node{font-size:12px;padding:5px 11px}
     pre{padding:24px}
   }
+  /* resume palette */
+  h1,h2{color:var(--ink)}
+  .head .label{color:var(--blue)}
+  .case h3,.principles h3{color:var(--ink)}
+  .system h2,.system h3,footer h2,.ex-break h2{color:#fff}
+  .stat .num{color:var(--blue)}
+  .case .idx{color:var(--accent)}
+  .orbit .core{box-shadow:0 0 0 14px rgba(227,86,59,.25)}
+  .node{background:var(--dark-2);border-color:rgba(255,255,255,.2)}
+  .stats{border-top-color:var(--accent)}
+
+  /* blue accents in Method */
+  .orbit .core{background:var(--blue);box-shadow:0 0 0 14px rgba(26,53,214,.3)}
+  .flow .src.out{background:var(--blue);border-color:var(--blue)}
+  .ex-break{border-top-color:#ffb8a3}
+  .system .head .label{color:#5670ff}
+  /* time-savings bars */
+  .big-r{font-weight:600;color:var(--ink)}
+  .ts{margin-top:36px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px 24px;max-width:760px}
+  .ts-row{display:grid;grid-template-columns:96px 1fr 104px;gap:14px;align-items:center;margin-bottom:12px}
+  .ts-lbl{font:600 12px "Inter",sans-serif;color:var(--muted)}
+  .ts-num{font:500 15px "Inter",sans-serif;color:var(--ink);text-align:right}
+  .ts-num .count{font-weight:600;color:var(--accent)}
+  .ts-bar{display:flex;height:22px;gap:2px}
+  .ts-bar i{display:block;height:100%;width:var(--w);background:#d9cfb9;border-radius:3px}
+  .ts-bar i.hl{background:#c9bca2}
+  .ts-bar.after i{background:var(--ink);transition:width 1.6s cubic-bezier(.6,0,.2,1)}
+  .ts-bar.after i.hl{background:var(--accent)}
+  .ts.go .ts-bar.after i{width:var(--a)}
+  .ts-steps{list-style:none;margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:6px 32px;font-size:14.5px}
+  .ts-steps li{display:flex;justify-content:space-between;gap:12px;color:var(--soft)}
+  .ts-steps b{font-weight:600;color:var(--ink);white-space:nowrap}
+  @media (prefers-reduced-motion:reduce){.ts-bar.after i{transition:none}}
+  @media (max-width:820px){.ts-row{grid-template-columns:72px 1fr 72px}.ts-steps{grid-template-columns:1fr}}
+  /* skill cards */
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-left:260px}
+  .sk{background:var(--dark);color:var(--on-dark);border-radius:12px;padding:28px}
+  .sk code{font:500 15px "Inter",sans-serif;color:#ffb8a3}
+  .sk-what{margin:10px 0 20px;color:var(--on-dark)}
+  .sk-cols{display:grid;grid-template-columns:1fr;gap:18px}
+  .sk h3{font:600 12px "Inter",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7f95ff;margin-bottom:8px}
+  .sk ul{margin:0;padding-left:18px;color:var(--on-dark-soft);font-size:15px}
+  .sk li{margin-bottom:5px}
+  @media (max-width:820px){.skills{grid-template-columns:1fr;margin-left:0}}
+  /* more blue in Claude skills built */
+  [data-tab="work"] .case .idx{color:var(--blue)}
+  [data-tab="work"] .ts-bar.after i{background:var(--blue)}
+  [data-tab="work"] .chips li span{color:var(--blue)}
+  [data-tab="work"] .facets li::before{background:var(--blue)}
+  /* belief quote + contact extras */
+  .belief{margin:0 0 56px 260px;padding:4px 0 4px 28px;border-left:3px solid var(--accent);font:400 clamp(22px,2.6vw,28px)/1.4 "Inter",sans-serif;letter-spacing:-.015em;color:var(--ink);max-width:760px}
+  footer .loc{margin:-24px 0 36px;color:var(--on-dark-soft);font-size:15px}
+  footer a.cv{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:8px 18px;font-weight:500}
+  footer a.cv:hover{background:#c9462d}
+  @media (max-width:820px){.belief{margin-left:0}}
+  .links{align-items:center}
+  /* scheduling demo animation */
+  .demo{margin:36px 0 0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 24px 48px -30px rgba(28,25,22,.4);max-width:760px}
+  .demo-top{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--paper);font:500 13px "Inter",sans-serif;color:var(--soft)}
+  .demo-top .dots{display:flex;gap:5px}.demo-top .dots i{width:9px;height:9px;border-radius:50%;background:#e3dac6}
+  .demo-title{flex:1}
+  .demo-timer{font:600 13px "Inter",sans-serif;color:var(--blue);font-variant-numeric:tabular-nums}
+  .demo-body{display:grid;grid-template-columns:200px 1fr;min-height:330px}
+  .demo-steps{list-style:none;margin:0;padding:18px 0 18px 18px;border-right:1px solid var(--line);counter-reset:st}
+  .demo-steps li{counter-increment:st;position:relative;padding:8px 10px 8px 34px;font-size:14px;color:var(--muted);border-radius:8px;margin-right:12px;transition:color .3s,background .3s}
+  .demo-steps li::before{content:counter(st);position:absolute;left:8px;top:8px;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);font:600 11px/18px "Inter",sans-serif;text-align:center;color:var(--muted);background:#fff}
+  .demo[data-step="1"] li[data-s="1"],.demo[data-step="2"] li[data-s="2"],.demo[data-step="3"] li[data-s="3"],.demo[data-step="4"] li[data-s="4"],.demo[data-step="5"] li[data-s="5"]{color:var(--ink);background:var(--accent-soft)}
+  .demo[data-step="1"] li[data-s="1"]::before,.demo[data-step="2"] li[data-s="2"]::before,.demo[data-step="3"] li[data-s="3"]::before,.demo[data-step="4"] li[data-s="4"]::before,.demo[data-step="5"] li[data-s="5"]::before{background:var(--accent);border-color:var(--accent);color:#fff}
+  .demo-steps li.past{color:var(--soft)}.demo-steps li.past::before{content:"✓";background:var(--blue);border-color:var(--blue);color:#fff}
+  .demo-stage{position:relative;padding:20px;background:#fbf8f1}
+  .scene{position:absolute;inset:20px;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s;pointer-events:none}
+  .demo[data-step="1"] .s1,.demo[data-step="2"] .s2,.demo[data-step="3"] .s3,.demo[data-step="4"] .s4,.demo[data-step="5"] .s5{opacity:1;transform:none}
+  .mail{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:14px;color:var(--ink)}
+  .mail-h{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:13px}.mail-h span{color:var(--muted)}
+  .mail p{margin:0 0 8px}
+  .type{white-space:pre-wrap;font-size:13.5px;line-height:1.6;min-height:190px}
+  .type::after{content:"";display:inline-block;width:2px;height:1em;background:var(--blue);vertical-align:-2px;margin-left:1px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .cal{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px}
+  .cal-h,.cal-g{display:grid;grid-template-columns:42px repeat(4,1fr);gap:5px}
+  .cal.small .cal-h,.cal-g.two{grid-template-columns:42px repeat(2,1fr)}
+  .cal-h span{font:600 11px "Inter",sans-serif;color:var(--muted);text-align:center;padding-bottom:4px}
+  .cal-g .t{font-size:11px;color:var(--muted);padding-top:9px}
+  .ev,.free,.hold{border-radius:6px;padding:8px 8px;min-height:42px;line-height:1.25}
+  .ev{background:#eef0f6;color:#3f4458}
+  .ev.grey{background:#f3f3f3;color:#9b9b9b;text-decoration:line-through;transition:all .4s .4s}
+  .demo[data-step="2"] .ev.grey{background:#e7ecff;outline:1.5px solid var(--blue);color:var(--blue)}.ev.grey small{display:block;text-decoration:none;font-size:10px;color:var(--accent)}
+  .free{border:1.5px dashed #cdd5ff;color:transparent;transition:all .4s}
+  .demo[data-step="2"] .free{background:#e7ecff;border:1.5px solid var(--blue);color:var(--blue);font-weight:600}
+  .demo[data-step="2"] .f2{transition-delay:.4s}.demo[data-step="2"] .f3{transition-delay:.8s}.demo[data-step="2"] .f4{transition-delay:1.2s}
+  .cal-note{margin:10px 0 0;font-size:12.5px;color:var(--blue);font-weight:600}
+  .hold{background:var(--accent);color:#fff;font-weight:600;font-size:11px;transform:scale(.6);opacity:0;transition:all .35s}
+  .demo[data-step="4"] .hold{transform:none;opacity:1}
+  .demo[data-step="4"] .hold:nth-of-type(2){transition-delay:.3s}
+  .approve{margin-top:12px;display:flex;gap:10px;align-items:center;font-size:13px;color:var(--ink)}
+  .approve .btn{background:var(--ink);color:#fff;border-radius:6px;padding:4px 14px}
+  .done-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;font-size:14px;color:var(--ink)}
+  .done-card .check{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px}
+  .done-card ul{margin:10px 0 14px;padding-left:18px;color:var(--soft)}
+  .done-card .tot{margin:0;padding-top:12px;border-top:1px solid var(--line)}
+  .done-card .tot b{color:var(--accent)}.done-card .tot span{color:var(--muted)}
+  @media (max-width:820px){.demo-body{grid-template-columns:1fr}.demo-steps{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px}.demo-steps li{white-space:nowrap;margin-right:6px}.demo-stage{min-height:340px}}
+  /* case facets as rows */
+  .facets{grid-template-columns:1fr;gap:0}
+  .facets>div{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:16px 0;border-top:1px solid var(--line)}
+  .facets>div:last-child{border-bottom:1px solid var(--line)}
+  .facets>div>.label{margin:4px 0 0}
+  @media (max-width:820px){.facets>div{grid-template-columns:1fr;gap:6px}}
+  /* stacked section headings (label above title) */
+  .head{grid-template-columns:1fr;gap:18px}
+  .head h2{max-width:900px}
+  .principles,.belief,.skills{margin-left:0}
+  /* case studies sub-heading inside Claude skills built */
+  .sub-break{margin:112px 0 40px;padding-top:56px;border-top:2px solid var(--accent)}
+  .sub-break h2{font-size:clamp(36px,5vw,54px)}
+  .sub-break p{color:var(--soft);max-width:560px;margin:14px 0 0}
+  /* impact tab */
+  .imp-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:72px}
+  .imp-nums div{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:8px;padding:24px 22px}
+  .imp-nums b{display:block;font:500 clamp(34px,4vw,46px)/1 "Inter",sans-serif;letter-spacing:-.03em;color:var(--blue);margin-bottom:12px}
+  .imp-nums span{display:block;font-weight:500;color:var(--ink)}
+  .imp-nums small{display:block;margin-top:4px;color:var(--muted);font-size:14px}
+  .imp-themes{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .imp-themes>div{border-top:2px solid var(--accent);padding-top:20px}
+  .imp-themes h3{font-size:24px;margin-bottom:12px;color:var(--ink)}
+  .imp-themes ul{margin:0;padding-left:18px;color:var(--soft);font-size:16px}
+  .imp-themes li{margin-bottom:8px}
+  @media (max-width:820px){.imp-nums{grid-template-columns:1fr 1fr}.imp-themes{grid-template-columns:1fr;gap:28px}}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
   <div class="name">Tatiana Hernandez</div>
-  <ul>
-    <li><a href="#approach">Approach</a></li>
-    <li><a href="#system">System</a></li>
-    <li><a href="#work">Work</a></li>
-    <li><a href="#contact">Contact</a></li>
+  <ul class="tabs">
+    <li><a href="#overview" data-go="overview">Overview</a></li>
+    <li><a href="#approach" data-go="approach">Approach</a></li>
+    <li><a href="#method" data-go="method">Method</a></li>
+    <li><a href="#work" data-go="work">Claude skills built</a></li>
+    <li><a href="#impact" data-go="impact">Impact</a></li>
+    <li><a href="#contact" data-go="contact">Contact</a></li>
   </ul>
 </div></nav>
 
-<header><div class="wrap">
+<header class="tab" data-tab="overview"><div class="wrap">
   <div class="label">AI-native executive operations</div>
   <h1>I build the AI systems that run a CEO's office, with the <em>judgment</em> an executive can trust.</h1>
   <p class="lede">Operations Manager &amp; EA in the Office of the CEO at a global health R&amp;D organization. I design and build Claude skills, connected workflows and scheduled automations that take repeatable work off the executive office, while a human signs off on every decision that matters.</p>
@@ -177,7 +419,7 @@
   </div>
 </div></header>
 
-<section id="approach"><div class="wrap">
+<section class="tab" data-tab="approach"><div class="wrap">
   <div class="head">
     <div class="label">01 — Approach</div>
     <div>
@@ -185,6 +427,7 @@
       <p>Speed is easy. The hard part is building something an executive's office can rely on. These rules are built into everything that follows.</p>
     </div>
   </div>
+  <blockquote class="belief">“I believe in active closed-loop processes, anticipating needs, and bringing structure to complexity so priorities don’t get lost between discussion and execution.”</blockquote>
   <ul class="principles">
     <li><span class="label">i.</span><h3>A human approves anything that writes</h3><p>My tools read, draft and recommend freely. Nothing changes on a calendar, sends to a guest or creates a meeting until I say yes.</p></li>
     <li><span class="label">ii.</span><h3>Copy exactly, never summarize</h3><p>When information moves between systems, it moves verbatim. No paraphrased titles, no added notes, nothing invented.</p></li>
@@ -193,12 +436,12 @@
   </ul>
 </div></section>
 
-<section id="system" class="system"><div class="wrap">
+<section class="tab system" data-tab="method"><div class="wrap">
   <div class="head">
-    <div class="label">02 — System</div>
+    <div class="label">02 — Method</div>
     <div>
-      <h2>One connected <em>operating system</em></h2>
-      <p>Claude sits at the centre, connected to the tools the office already uses. Skills hold the know-how, connectors provide access, and scheduled tasks keep it running.</p>
+      <h2>Claude is the engine, <em>not the filing cabinet</em></h2>
+      <p>The source of truth lives where the team already works: Asana, Google Sheets and the calendar. Claude pulls live data from those systems every time, so nothing depends on chat history, and the dashboards it builds can be shared with anyone and always stay up to date.</p>
     </div>
   </div>
   <div class="orbit">
@@ -210,15 +453,114 @@
     <div class="node" style="left:28%;top:81%">Slack</div>
     <div class="node" style="left:14%;top:38%">Zoom</div>
   </div>
+  <ul class="method-points">
+    <li><h3>Live data, every time</h3><p>Each run reads the current calendar, board or sheet, never a remembered copy.</p></li>
+    <li><h3>Anyone can check it</h3><p>Records stay in shared tools the team already uses, so the work is visible and auditable.</p></li>
+    <li><h3>Built to outlast tools</h3><p>If a tool or model changes, the records stay put and the work keeps going.</p></li>
+  </ul>
+  <div class="ex-break">
+    <h2>Examples</h2>
+    <p>Two dashboards built this way, recreated here with sample data.</p>
+  </div>
+  <div class="examples">
+    <div class="example">
+      <div class="ex-text">
+        <h3>CEO operations dashboard</h3>
+        <p>One place for every open action, follow-up and meeting the CEO owns, laid out over the next six weeks with anything overdue pulled to the side. It reads from Asana, so it's always current.</p>
+        <div class="flow"><span class="src">Asana</span><span class="arrow">→</span><span class="src out">Dashboard</span></div>
+      </div>
+      <figure class="shot">
+        <span class="shot-tag">Sample data</span>
+        <div class="ops">
+          <div class="ops-hdr"><div><b>CEO Operations Dashboard</b><small>Action Tracker · Workstreams · Travel</small></div><div class="r"><b>Read-only snapshot</b><small>Exported January 12</small></div></div>
+          <div class="ops-sec">
+            <div class="ops-sec-hdr"><b>6 Weeks at a Glance</b><small>Jan 10 – Feb 20</small></div>
+            <div class="ops-week">
+              <div class="ops-grid">
+                <div class="c"></div><div class="dow">Sun</div><div class="dow">Mon</div><div class="dow">Tue</div><div class="dow">Wed</div><div class="dow">Thu</div><div class="dow">Fri</div><div class="dow">Sat</div>
+                <div class="wk">Jan 10</div>
+                <div class="cell past"><span class="n p">10</span></div>
+                <div class="cell past"><span class="n p">11</span></div>
+                <div class="cell today"><span class="n t">12</span><div class="note y">Heard back from the foundation about the intro?</div><div class="note y">Track a 1:1 with the new board member after the holidays</div></div>
+                <div class="cell"><span class="n">13</span><div class="note pu">Review partner one-pager before Thursday's call</div></div>
+                <div class="cell"><span class="n">14</span><div class="note y">Re-ping the conference organizers about the panel</div></div>
+                <div class="cell"><span class="n">15</span></div>
+                <div class="cell"><span class="n">16</span></div>
+              </div>
+              <div class="ops-over"><div class="oh">⚠️ Overdue</div><div class="ob"><span class="tag">↳ Thu, Jan 7</span><div class="note y past">Reach back out to the former advisor about the new program</div></div></div>
+            </div>
+          </div>
+          <div class="ops-sec">
+            <div class="ops-sec-hdr"><b>CEO Action Tracker</b><small>By month</small></div>
+            <div class="ops-tracker">
+              <div class="c"></div><div class="mh this">January</div><div class="mh">February</div><div class="mh">March</div>
+              <div class="rl tr">Tracking</div><div class="tc this"><div class="note y">Send info on three portfolio companies to the partner</div></div><div class="tc"><div class="note y">Meet the research council lead in London?</div></div><div class="tc"></div>
+              <div class="rl ac">CEO Action</div><div class="tc this"></div><div class="tc"><div class="note pu">Decide on a format for board member 1:1s</div></div><div class="tc"><div class="note pu">Present program findings to the partner fund</div></div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <div class="example">
+      <div class="ex-text">
+        <h3>Meeting scheduling dashboard</h3>
+        <p>Pulls the CEO's free time for each month from her calendar and the list of meetings still to place from a spreadsheet, so we can see what fits, flag what's high priority and decide together what to trade off.</p>
+        <div class="flow"><span class="src">Google Calendar</span><span class="plus">+</span><span class="src">Meetings sheet</span><span class="arrow">→</span><span class="src out">Dashboard</span></div>
+      </div>
+      <figure class="shot">
+        <span class="shot-tag">Sample data</span>
+        <div class="sch">
+          <h4>Meeting Scheduling Dashboard</h4>
+          <div class="sch-btns"><span>Refresh all months from calendar</span><span>Reload meetings from sheet</span><em>Loaded from the sheet 9:02 AM</em></div>
+          <div class="sch-months">
+            <div class="mo"><b>January</b><div class="big">18 <small>hours free</small></div><p>Of these 18 hours, 6 are flexible holds (counted as available).</p><div class="pb"><i style="width:22%"></i></div><small>4 hours placed of 18 hours</small></div>
+            <div class="mo"><b>February</b><div class="big">22 <small>hours free</small></div><p>Of these 22 hours, 3 are flexible holds (counted as available).</p><div class="pb"><i style="width:9%"></i></div><small>2 hours placed of 22 hours</small></div>
+            <div class="mo"><b>March</b><div class="big">12 <small>hours free</small></div><p>Of these 12 hours, 5 are flexible holds (counted as available).</p><div class="pb"><i style="width:0"></i></div><small>0 hours placed of 12 hours</small></div>
+          </div>
+          <h5>Outstanding meetings (4)</h5>
+          <table class="sch-tbl">
+            <tr><th>#</th><th>Status</th><th></th><th>Contact</th><th>Context</th><th>Length</th></tr>
+            <tr class="hi"><td>1</td><td><span class="st red">Haven't started</span></td><td><span class="hp on">Hi pri</span></td><td><b>Partner foundation — program lead</b></td><td>Intro to the new global program; email is out</td><td>30 min</td></tr>
+            <tr><td>2</td><td><span class="st lb">Holding (me)</span></td><td><span class="hp">Hi pri</span></td><td><b>University research partner</b></td><td>After the quiet week in January</td><td>30 min</td></tr>
+            <tr><td>3</td><td><span class="st bl">Holding (other)</span></td><td><span class="hp">Hi pri</span></td><td><b>Industry advisor</b></td><td>Could the program team take this instead?</td><td>30 min</td></tr>
+            <tr><td>4</td><td><span class="st ye">Offered options</span></td><td><span class="hp">Hi pri</span></td><td><b>Board member 1:1</b></td><td>Monthly check-in</td><td>45 min</td></tr>
+          </table>
+        </div>
+      </figure>
+    </div>
+  </div>
 </div></section>
 
-<section id="work"><div class="wrap">
+<section class="tab" data-tab="work"><div class="wrap">
   <div class="head">
-    <div class="label">03 — Work</div>
+    <div class="label">03 — Claude skills built</div>
     <div>
-      <h2>Selected <em>case studies</em></h2>
-      <p>Real systems in daily use, described here without names or confidential details.</p>
+      <h2>What a skill <em>looks like</em></h2>
+      <p>A skill is a written playbook Claude follows. Here are two of mine, with the guardrails and rules I wrote into each.</p>
     </div>
+  </div>
+<div class="skills">
+  <article class="sk">
+    <code>/draft-scheduling-email</code>
+    <p class="sk-what">Writes scheduling emails in my voice and my format.</p>
+    <div class="sk-cols">
+      <div><h3>Guardrails</h3><ul><li>Never sends an email: I review and send</li><li>Never invents a slot: only the ones I give it</li><li>Never changes anything on the CEO's calendar</li></ul></div>
+      <div><h3>My rules</h3><ul><li>Recipient's time zone first, then the CEO's</li><li>"From" for exact slots, "between" for longer windows</li><li>One bullet per date, all its slots on one line</li><li>One time zone only when both are in the same place</li><li>No emojis, ever</li></ul></div>
+    </div>
+  </article>
+  <article class="sk">
+    <code>/program-launch-r2-calendar-dates</code>
+    <p class="sk-what">Reads a program's launch timeline in Asana and sends me recommended hold dates for the CEO's calendar.</p>
+    <div class="sk-cols">
+      <div><h3>Guardrails</h3><ul><li>Never creates, edits or completes anything in Asana</li><li>Never creates, moves or deletes a calendar event: I place the holds</li><li>Never makes anything up: if a milestone is missing, it stops and tells me</li></ul></div>
+      <div><h3>My rules</h3><ul><li>Pulls the timeline straight from the program's Asana board</li><li>Weekends count as reading time, but never get holds</li><li>Two days of reading time after abstracts are assigned</li><li>Final proposal session two days before the selection decision</li><li>Dates only, with no times or durations</li></ul></div>
+    </div>
+  </article>
+</div>
+  <div class="sub-break">
+    <h2>Selected <em>case studies</em></h2>
+    <p>Real systems in daily use, described here without names or confidential details.</p>
   </div>
 
   <article class="case">
@@ -229,9 +571,66 @@
         <div><span class="label">Problem</span><p>Scheduling across time zones for a constantly travelling CEO was my biggest pain point: checking availability, drafting emails and setting up video links by hand.</p></div>
         <div><span class="label">What I built</span><ul><li>An availability skill that reads the calendar across time zones and offers time in priority tiers</li><li>An email skill that drafts in my exact voice and format</li><li>A Zoom skill that creates the meeting with the CEO as host and adds it to the event</li></ul></div>
         <div><span class="label">Judgment written in</span><ul><li>Events the CEO has declined don't block time</li><li>A local transfer blocks only its own slot; a multi-day conference doesn't block the day</li><li>High-priority requests unlock time over internal meetings that can move</li></ul></div>
-        <div><span class="label">Result</span><p><span class="todo">[Time per request before vs. after, or requests handled per week]</span></p></div>
+        <div><span class="label">Result</span><p><b class="big-r">~20 min → ~5 min</b> per request, 4× faster.</p></div>
       </div>
-      <div class="video"><span class="todo">[Embed 60–90 sec demo video]</span></div>
+      <div class="ts" data-from="20" data-to="5" data-unit="min">
+        <div class="ts-row"><span class="ts-lbl">By hand</span><div class="ts-bar before">
+          <i style="--w:5%" title="Receive request · 1 min"></i><i style="--w:10%" title="Set priority and time zones · 2 min"></i><i class="hl" style="--w:30%" title="Find open slots · 6 min"></i><i class="hl" style="--w:25%" title="Draft email · 5 min"></i><i class="hl" style="--w:10%" title="Place holds · 2 min"></i><i class="hl" style="--w:15%" title="Send invite and Zoom · 3 min"></i><i class="hl" style="--w:5%" title="Delete extra holds · 1 min"></i>
+        </div><span class="ts-num">~20 min</span></div>
+        <div class="ts-row"><span class="ts-lbl">With Claude</span><div class="ts-bar after">
+          <i style="--w:5%;--a:5%"></i><i style="--w:10%;--a:10%"></i><i class="hl" style="--w:30%;--a:1.25%"></i><i class="hl" style="--w:25%;--a:5%"></i><i class="hl" style="--w:10%;--a:1.25%"></i><i class="hl" style="--w:15%;--a:1.25%"></i><i class="hl" style="--w:5%;--a:1.25%"></i>
+        </div><span class="ts-num"><b class="count">20</b> min</span></div>
+        <ul class="ts-steps">
+          <li><span>Find open slots</span><b>6 min → 15 sec</b></li>
+          <li><span>Draft the email</span><b>5 min → 1 min</b></li>
+          <li><span>Place holds</span><b>2 min → 15 sec</b></li>
+          <li><span>Send invite and Zoom</span><b>3 min → 15 sec</b></li>
+          <li><span>Delete extra holds</span><b>1 min → 15 sec</b></li>
+        </ul>
+      </div>
+      <figure class="mock">
+        <div class="mock-bar"><span>Draft email</span><span class="mock-tag">Sample data</span></div>
+        <div class="mock-body email">
+          <p>Hi Jordan,</p>
+          <p>I hope you are well! Alex would like to meet with you this week. Is there any chance you are available:</p>
+          <ul><li>Tuesday, Jan. 12th from 10:00–10:30am or 2:00–2:30pm PT</li><li>Thursday, Jan. 14th from 9:00–9:30am PT</li></ul>
+          <p>Let me know if any of the above work for you, and I am happy to send out the calendar invite/Zoom link.</p>
+          <p>Best,</p>
+        </div>
+      </figure>
+      <figure class="demo" data-step="1" aria-label="Animated demo of one scheduling request, with sample data">
+        <div class="demo-top"><span class="dots"><i></i><i></i><i></i></span><span class="demo-title">One scheduling request, end to end</span><span class="demo-timer">0:00</span><span class="mock-tag">Sample data</span></div>
+        <div class="demo-body">
+          <ol class="demo-steps">
+            <li data-s="1">Request comes in</li>
+            <li data-s="2">Claude checks the calendar</li>
+            <li data-s="3">Email drafted in my format</li>
+            <li data-s="4">Holds placed, I approve</li>
+            <li data-s="5">Invite and Zoom sent</li>
+          </ol>
+          <div class="demo-stage">
+            <div class="scene s1"><div class="mail"><div class="mail-h"><b>Jordan Lee</b><span>to me · 9:02 AM</span></div><p><b>Subject:</b> Time with Alex next week?</p><p>Hi! Could Alex find 30 minutes next week to talk about the partnership? Happy to work around her schedule.</p></div></div>
+            <div class="scene s2"><div class="cal">
+              <div class="cal-h"><span></span><span>Mon 11</span><span>Tue 12</span><span>Wed 13</span><span>Thu 14</span></div>
+              <div class="cal-g">
+                <div class="t">9am</div><div class="ev">Team sync</div><div class="free f1">Open</div><div class="ev">Board prep</div><div class="ev">Program review</div>
+                <div class="t">10am</div><div class="ev">Travel</div><div class="ev grey">Workout · declined<small>doesn't block</small></div><div class="ev">Interviews</div><div class="ev">Read-ahead time</div>
+                <div class="t">2pm</div><div class="ev">Partner call</div><div class="ev">Staff meeting</div><div class="ev">Site visit</div><div class="free f4">Open</div>
+              </div>
+              <p class="cal-note">3 slots to offer · declined events don't block · CEO's time zone</p>
+            </div></div>
+            <div class="scene s3"><div class="mail draft"><div class="mail-h"><b>Draft to Jordan Lee</b><span>Not sent · for my review</span></div><div class="type"></div></div></div>
+            <div class="scene s4"><div class="cal small">
+              <div class="cal-h"><span></span><span>Tue 12</span><span>Thu 14</span></div>
+              <div class="cal-g two"><div class="t">9am</div><div class="hold">HOLD · Jordan Lee</div><div class="ev">Program review</div>
+              <div class="t">10am</div><div class="hold">HOLD · Jordan Lee</div><div class="ev">Read-ahead time</div>
+              <div class="t">2pm</div><div class="ev">Staff meeting</div><div class="hold">HOLD · Jordan Lee</div></div>
+              <div class="approve">Place these 3 holds? <span class="btn">Yes</span></div>
+            </div></div>
+            <div class="scene s5"><div class="done-card"><div class="check">✓</div><b>Tuesday, Jan. 12 · 10:00–10:30am</b><ul><li>Calendar invite sent to Jordan Lee</li><li>Zoom link added, CEO as host</li><li>2 extra holds removed</li></ul><p class="tot">Total time: <b>~5 min</b> <span>(was ~20 min)</span></p></div></div>
+          </div>
+        </div>
+      </figure>
     </div>
   </article>
 
@@ -245,6 +644,16 @@
         <div><span class="label">Judgment written in</span><ul><li>Never writes without my explicit yes</li><li>Title, time, time zone, location and description copied word for word</li><li>No guests added, no notes added</li></ul></div>
         <div><span class="label">Result</span><p><span class="todo">[Gaps caught, conflicts prevented, or manual checks removed]</span></p></div>
       </div>
+      <figure class="mock">
+        <div class="mock-bar"><span>Calendar check</span><span class="mock-tag">Sample data</span></div>
+        <div class="mock-body">
+          <p class="mock-lead">3 events are on the main calendar but missing from the working calendar:</p>
+          <table><tr><td>Mon, Jan. 11</td><td>9:00–9:30am PT</td><td>Board prep call</td></tr>
+          <tr><td>Wed, Jan. 13</td><td>7:00–9:00pm PT</td><td>Dinner with partner org</td></tr>
+          <tr><td>Fri, Jan. 15</td><td>All day</td><td>Travel to London</td></tr></table>
+          <p class="mock-ask">Copy all 3 exactly as they are? <span class="btn">Yes</span><span class="btn ghost">Pick some</span></p>
+        </div>
+      </figure>
     </div>
   </article>
 
@@ -256,8 +665,21 @@
         <div><span class="label">Problem</span><p>Each research program launch runs on a months-long timeline of milestones, and every one needs the right executive time held at the right moment.</p></div>
         <div><span class="label">What I built</span><p>A skill that reads a program's live Asana timeline and recommends where executive calendar holds should go for each milestone (reviews, selection decisions, contracts, kickoff), following weekday and weekend rules.</p></div>
         <div><span class="label">Judgment written in</span><ul><li>Recommends only; never touches the calendar or Asana</li><li>Always works from the live project board, never a stale screenshot</li></ul></div>
-        <div><span class="label">Result</span><p><span class="todo">[Launches supported, prep time saved]</span></p></div>
+        <div><span class="label">Result</span><p><b class="big-r">~2 hr 10 min → ~10 min</b> per launch.</p></div>
       </div>
+      <div class="ts" data-from="130" data-to="10" data-unit="min">
+        <div class="ts-row"><span class="ts-lbl">By hand</span><div class="ts-bar before"><i class="hl" style="--w:100%"></i></div><span class="ts-num">~2 hr 10 min</span></div>
+        <div class="ts-row"><span class="ts-lbl">With Claude</span><div class="ts-bar after"><i class="hl" style="--w:100%;--a:7.7%"></i></div><span class="ts-num"><b class="count">130</b> min</span></div>
+      </div>
+      <figure class="mock">
+        <div class="mock-bar"><span>Recommended holds · Program X</span><span class="mock-tag">Sample data</span></div>
+        <div class="mock-body">
+          <table class="holds"><tr><th>Milestone</th><th>Recommended hold</th></tr>
+          <tr><td>Abstracts due · Mon, Mar. 2</td><td>Abstract review · Thu, Mar. 12</td></tr>
+          <tr><td>Proposals due · Mon, May 4</td><td>Selection meeting · Wed, May 20</td></tr>
+          <tr><td>Contracts executed · Fri, Jul. 10</td><td>Kickoff prep · Tue, Jul. 21</td></tr></table>
+        </div>
+      </figure>
     </div>
   </article>
 
@@ -308,49 +730,125 @@
   </article>
 </div></section>
 
-<section class="skill"><div class="wrap">
+<section class="tab impact" data-tab="impact"><div class="wrap">
   <div class="head">
-    <div class="label">04 — Under the hood</div>
+    <div class="label">04 — Impact</div>
     <div>
-      <h2>What a skill <em>looks like</em></h2>
-      <p>A skill is a written playbook Claude follows. Here's a shortened, made-up example of how I write one.</p>
+      <h2>Same judgment. <em>Fewer hours.</em></h2>
+      <p>What changed once the skills were in daily use, from my progress update to the CEO and COO.</p>
     </div>
   </div>
-<pre><span class="c"># provide-exec-availability / SKILL.md — excerpt</span>
-
-<span class="h">Purpose</span>
-Find open time on the executive's calendar for a requested meeting.
-
-<span class="h">Rules</span>
-— Read the working calendar only. Never write to any calendar.
-— A declined (greyed-out) event does not block time.
-— The buffer after a workout applies only if she is attending it.
-— Multi-day conference blocks do not block the day; a local
-  transfer blocks only its own slot.
-— Offer Tier 1 time first for short date ranges.
-— If the request is high priority, also offer time over internal
-  syncs that can move, and label them as such.
-
-<span class="h">Output</span>
-— Times in the executive's current time zone unless told otherwise.
-— Day of the week before every date.</pre>
+  <div class="imp-nums">
+    <div><b>4×</b><span>faster scheduling</span><small>~20 min → ~5 min per request</small></div>
+    <div><b>~2 hrs</b><span>back per program launch</span><small>~2 hr 10 min → ~10 min</small></div>
+    <div><b>~4¼ hrs</b><span>saved in one week</span><small>17 meetings scheduled</small></div>
+    <div><b>~4 hrs</b><span>saved in one week</span><small>two program launches planned</small></div>
+  </div>
+  <div class="imp-themes">
+    <div><h3>Speed</h3><ul>
+      <li>Scheduling requests handled 4× faster, with less effort</li>
+      <li>Outside partners feel the organization's speed from their first interaction</li>
+      <li>A faster CEO office unblocks the rest of the organization</li></ul></div>
+    <div><h3>Time back</h3><ul>
+      <li>15 minutes back on every meeting request</li>
+      <li>About 2 hours back on every program launch</li>
+      <li>Same team, more capacity: time redirected to the CEO's priorities</li></ul></div>
+    <div><h3>Quality and protection</h3><ul>
+      <li>The CEO's preferences upheld every time, because they're written into the skills, not left to memory</li>
+      <li>Fewer time-zone errors</li>
+      <li>Gaps get flagged, not guessed</li>
+      <li>Reading time is protected, and demand on her time is visible months ahead</li></ul></div>
+  </div>
 </div></section>
 
-<section class="quote"><div class="wrap">
-  <blockquote><span class="todo">“[Optional: one or two sentences from your CEO or COO about the impact of this work.]”</span>
-    <cite><span class="todo">[Name, title]</span></cite></blockquote>
-</div></section>
-
-<footer id="contact"><div class="wrap">
+<footer class="tab" data-tab="contact"><div class="wrap">
   <div class="label">05 — Contact</div>
   <h2 style="margin-top:24px">Let's <em>talk</em>.</h2>
   <p>Open to Executive Business Partner and chief-of-staff-track roles where AI is part of how the office runs.</p>
+  <p class="loc">Based in New York, NY</p>
   <div class="links">
-    <a href="mailto:you@example.com"><span class="todo">[your personal email]</span></a>
-    <a href="https://www.linkedin.com/in/your-profile"><span class="todo">[LinkedIn]</span></a>
+    <a href="mailto:tatiiianahernandez@gmail.com">tatiiianahernandez@gmail.com</a>
+    <a href="https://www.linkedin.com/in/tatiana27/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="resume.pdf" class="cv" download>Download résumé</a>
   </div>
   <div class="fine">© 2026 Tatiana Hernandez</div>
 </div></footer>
 
+<script>
+(function(){
+  var order=["overview","approach","method","work","impact","contact"];
+  var names={overview:"Overview",approach:"Approach",method:"Method",work:"Claude skills built",impact:"Impact",contact:"Contact"};
+  // add a "next" link at the end of each tab's last block
+  order.forEach(function(id,i){
+    if(i===order.length-1) return;
+    var blocks=document.querySelectorAll('[data-tab="'+id+'"]');
+    var last=blocks[blocks.length-1].querySelector(".wrap");
+    var a=document.createElement("a");
+    a.className="next"; a.href="#"+order[i+1];
+    a.textContent="Next: "+names[order[i+1]]+" \u2192";
+    last.appendChild(a);
+  });
+  function show(){
+    var id=(location.hash||"#overview").slice(1);
+    if(order.indexOf(id)<0) id="overview";
+    document.querySelectorAll(".tab").forEach(function(el){
+      el.classList.toggle("on",el.getAttribute("data-tab")===id);
+    });
+    document.querySelectorAll("[data-go]").forEach(function(a){
+      a.classList.toggle("active",a.getAttribute("data-go")===id);
+    });
+    window.scrollTo(0,0);
+  }
+  function runBars(){
+    document.querySelectorAll(".tab.on .ts").forEach(function(el){
+      if(el.dataset.done) return;
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(!e.isIntersecting) return;
+          io.disconnect(); el.dataset.done=1;
+          requestAnimationFrame(function(){ el.classList.add("go"); });
+          var c=el.querySelector(".count"), a=+el.dataset.from, b=+el.dataset.to, t0=null, d=1600;
+          var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if(reduce){ c.textContent=b; return; }
+          function step(t){ if(!t0) t0=t; var k=Math.min(1,(t-t0)/d); k=1-Math.pow(1-k,3);
+            c.textContent=Math.round(a+(b-a)*k); if(k<1) requestAnimationFrame(step); }
+          requestAnimationFrame(step);
+        });
+      },{threshold:.4});
+      io.observe(el);
+    });
+  }
+  // scheduling demo
+  (function(){
+    var d=document.querySelector(".demo"); if(!d) return;
+    var steps=[3200,3600,6200,3400,4200], timer=d.querySelector(".demo-timer"), typ=d.querySelector(".type");
+    var mins=[0,0.5,1.5,4,4.5,5];
+    var email="Hi Jordan,\n\nI hope you are well! Alex would like to meet with you this week. Is there any chance you are available:\n\u2022 Tuesday, Jan. 12th from 9:00\u20139:30am or 10:00\u201310:30am PT\n\u2022 Thursday, Jan. 14th from 2:00\u20132:30pm PT\n\nLet me know if any of the above work for you, and I am happy to send out the calendar invite/Zoom link.\n\nBest,";
+    var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var cur=1, tId=null, typeId=null, running=false;
+    function fmt(m){var s=Math.round(m*60);return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}
+    function go(n){
+      cur=n; d.dataset.step=n;
+      d.querySelectorAll(".demo-steps li").forEach(function(li){li.classList.toggle("past",+li.dataset.s<n);});
+      animTimer(mins[n-1],mins[n],steps[n-1]*0.8);
+      clearInterval(typeId);
+      if(n===3){ typ.textContent=""; var i=0; typeId=setInterval(function(){ i+=3; typ.textContent=email.slice(0,i); if(i>=email.length) clearInterval(typeId); },18); }
+      if(n===1){ typ.textContent=""; }
+      tId=setTimeout(function(){ go(n<5?n+1:1); }, n===5?steps[4]+800:steps[n-1]);
+    }
+    function animTimer(a,b,dur){ var t0=null; function f(t){ if(!t0)t0=t; var k=Math.min(1,(t-t0)/dur); timer.textContent=fmt(a+(b-a)*k); if(k<1&&running) requestAnimationFrame(f);} requestAnimationFrame(f); }
+    if(reduce){ d.dataset.step=5; timer.textContent="5:00"; typ.textContent=email; d.querySelectorAll(".demo-steps li").forEach(function(li){li.classList.add("past");}); return; }
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){
+      if(e.isIntersecting && !running){ running=true; go(1); }
+      else if(!e.isIntersecting && running){ running=false; clearTimeout(tId); clearInterval(typeId); }
+    });},{threshold:.35});
+    io.observe(d);
+  })();
+  window.addEventListener("hashchange",function(){ setTimeout(runBars,50); });
+  window.addEventListener("hashchange",show);
+  show();
+  setTimeout(runBars,50);
+})();
+</script>
 </body>
 </html>
